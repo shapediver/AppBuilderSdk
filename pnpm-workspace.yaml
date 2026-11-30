@@ -1,4 +1,5 @@
 allowBuilds:
+  '@parcel/watcher': false
   '@sentry/cli': true
   core-js: true
   core-js-pure: true
@@ -12,3 +13,8 @@ onlyBuiltDependencies:
   - unrs-resolver
 minimumReleaseAgeExclude:
   - '@shapediver/*'
+overrides:
+  minimatch@10: ^11.0.1
+peerDependencyRules:
+  allowedVersions:
+    eslint-plugin-react>eslint: '10'

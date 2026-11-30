@@ -3,9 +3,9 @@ import * as fs from "fs";
 import * as path from "path";
 import {scenarioActionById, scenarioActions} from "../config/scenarioActions";
 import {AppLink} from "../helpers/fetchAppLinks";
-import {applyUrlParams, rewriteToTestBranch} from "../helpers/resolveTargetUrl";
+import {applyUrlParams, resolveTestUrl} from "../helpers/resolveTargetUrl";
 import {takeSnapshot} from "../helpers/takeSnapshot";
-import {waitForAppReady} from "../helpers/waitForAppReady";
+import {APP_READY_TIMEOUT, waitForAppReady} from "../helpers/waitForAppReady";
 
 // ---------------------------------------------------------------------------
 // Branch to test — set TEST_BRANCH env var before running, e.g.:
@@ -45,9 +45,12 @@ for (const config of scenarioActions) {
 // Helpers
 // ---------------------------------------------------------------------------
 
-/** Return the rewritten test URL. */
+/** Tag of the quick suite run on deploys (`pnpm test-e2e-quick`). */
+const QUICK = {tag: "@quick"};
+
+/** Return the rewritten test URL (test branch, or `APPBUILDER_BASE_URL`). */
 function testUrl(url: string): string {
-	return rewriteToTestBranch(url, TEST_BRANCH);
+	return resolveTestUrl(url, TEST_BRANCH);
 }
 
 /** Core smoke assertions: page loads, canvas visible, no JS errors. */
@@ -56,12 +59,15 @@ async function runSmoke(
 	url: string,
 	slug: string,
 	setup?: (page: import("@playwright/test").Page) => Promise<void>,
+	beforeGoto?: (page: import("@playwright/test").Page) => Promise<void>,
+	readyTimeout?: number,
 ) {
 	const jsErrors: string[] = [];
 	page.on("pageerror", (err) => jsErrors.push(err.message));
 
+	await beforeGoto?.(page);
 	await page.goto(url, {waitUntil: "domcontentloaded"});
-	await waitForAppReady(page, {interstitial: setup});
+	await waitForAppReady(page, {interstitial: setup, timeout: readyTimeout});
 
 	const canvas = page.locator("canvas").first();
 	await expect(canvas).toBeVisible({timeout: 15_000});
@@ -85,40 +91,70 @@ async function runSmoke(
 for (const {slug, url} of allEntries.values()) {
 	const config = scenarioActionById.get(slug);
 	const setup = config?.setup;
+	const beforeGoto = config?.beforeGoto;
 	const params = config?.params;
 	const actions = config?.actions;
 	const namedActions = config?.namedActions;
 	const resolvedUrl = applyUrlParams(testUrl(url), params);
+	const interactionDetails = config?.quickSuite ? QUICK : {};
+	const readyTimeout = config?.slowScene ? 3 * APP_READY_TIMEOUT : undefined;
 
 	test.describe(slug, () => {
-		test("smoke: loads without error", async ({page}) => {
-			await runSmoke(page, resolvedUrl, slug, setup);
-		});
+		if (config?.slowScene) test.slow();
 
-		test("visual: matches baseline", async ({page}) => {
-			await page.goto(resolvedUrl, {waitUntil: "domcontentloaded"});
-			await waitForAppReady(page, {interstitial: setup});
-			await takeSnapshot(page, slug);
-		});
+		// Smoke and visual share one page load; every load costs ~10s.
+		test(
+			"smoke + visual: loads without error and matches baseline",
+			QUICK,
+			async ({page}) => {
+				await test.step("smoke", () =>
+					runSmoke(
+						page,
+						resolvedUrl,
+						slug,
+						setup,
+						beforeGoto,
+						readyTimeout,
+					));
+				await test.step("visual", () => takeSnapshot(page, slug));
+			},
+		);
 
 		if (namedActions?.length) {
 			for (const action of namedActions) {
-				test(`interaction: ${action.name}`, async ({page}) => {
+				test(
+					`interaction: ${action.name}`,
+					interactionDetails,
+					async ({page}) => {
+						if (action.timeout) test.setTimeout(action.timeout);
+						await beforeGoto?.(page);
+						await page.goto(resolvedUrl, {
+							waitUntil: "domcontentloaded",
+						});
+						await waitForAppReady(page, {
+							interstitial: setup,
+							timeout: readyTimeout,
+						});
+						await action.run(page, slug);
+					},
+				);
+			}
+		} else if (actions) {
+			test(
+				"interaction: user actions complete successfully",
+				interactionDetails,
+				async ({page}) => {
+					await beforeGoto?.(page);
 					await page.goto(resolvedUrl, {
 						waitUntil: "domcontentloaded",
 					});
-					await waitForAppReady(page, {interstitial: setup});
-					await action.run(page, slug);
-				});
-			}
-		} else if (actions) {
-			test("interaction: user actions complete successfully", async ({
-				page,
-			}) => {
-				await page.goto(resolvedUrl, {waitUntil: "domcontentloaded"});
-				await waitForAppReady(page, {interstitial: setup});
-				await actions(page, slug);
-			});
+					await waitForAppReady(page, {
+						interstitial: setup,
+						timeout: readyTimeout,
+					});
+					await actions(page, slug);
+				},
+			);
 		}
 	});
 }
