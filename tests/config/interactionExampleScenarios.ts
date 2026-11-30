@@ -1438,6 +1438,108 @@ const suspendScenarios: ScenarioActionConfig[] = [
 	},
 ];
 
+/** Counts the selections made by the user (SELECT_ON and MULTI_SELECT_ON). */
+async function trackSelects(page: Page) {
+	await page.evaluate(() => {
+		const w = window as any;
+		const SDV = w.SDV;
+		w.__selects = 0;
+		for (const type of [
+			SDV.EVENTTYPE_INTERACTION.SELECT_ON,
+			SDV.EVENTTYPE_INTERACTION.MULTI_SELECT_ON,
+		])
+			SDV.addListener(type, (e: any) => {
+				if (e.event) w.__selects++;
+			});
+	});
+	return {
+		count: () => page.evaluate(() => (window as any).__selects as number),
+	};
+}
+
+/**
+ * Point the camera at the center of `back` from behind `front`, so that
+ * `front` covers the center of `back` on screen.
+ */
+async function lookThrough(page: Page, front: string, back: string) {
+	const [f, b] = await Promise.all([
+		nodeBounds(page, front),
+		nodeBounds(page, back),
+	]);
+	const center = (bb: {min: number[]; max: number[]}) =>
+		[0, 1, 2].map((i) => (bb.min[i] + bb.max[i]) / 2);
+	const size = (bb: {min: number[]; max: number[]}) =>
+		Math.hypot(...[0, 1, 2].map((i) => bb.max[i] - bb.min[i]));
+	const from = center(f);
+	const target = center(b);
+	const dir = from.map((v, i) => v - target[i]);
+	const length = Math.hypot(...dir);
+	const distance = 2 * (size(f) + size(b));
+	const position = from.map((v, i) => v + (dir[i] / length) * distance);
+	await page.evaluate(
+		async ({position, target}) => {
+			const SDV = (window as any).SDV;
+			const viewport = Object.values(SDV.viewports)[0] as any;
+			await viewport.camera.set(position, target, {duration: 0});
+			viewport.render();
+		},
+		{position, target},
+	);
+	await page.waitForTimeout(500);
+}
+
+/**
+ * SS-10716: `occludeBySceneGeometry` on a rectangle transform and a gumball
+ * (`example-<kind>-occlude`: box_original is not a candidate, the gumball
+ * also offers box_transformed because it selects a single candidate on
+ * its own). Seen through box_original, box_translated is neither hovered nor selected; seen in front
+ * of it, it is hovered (and selected by a click on the gumball; the
+ * exclusive rectangle preview puts its rotation handle on the center of the
+ * box seen edge-on, which takes the click).
+ */
+const occludeScenarios = (kind: Kind): ScenarioActionConfig => ({
+	slug: `example-${kind}-occlude`,
+	params: {g: `example-${kind}-occlude.json`},
+	namedActions: [
+		{
+			name: "a box behind another one is neither hovered nor selected",
+			run: async (page) => {
+				const errors = collectPageErrors(page);
+				const hovers = await trackHovers(page);
+				const selects = await trackSelects(page);
+				const blocker = BOXES[0];
+				const box = BOXES[2];
+				await settle(page);
+
+				// occluded: the pointer on the center of the box hits the blocker
+				await lookThrough(page, blocker, box);
+				await hovers.clear();
+				await hoverNode(page, box);
+				expect(
+					await hovers.hovered(box),
+					"a box behind another one was hovered",
+				).toBe(false);
+				await clickNode(page, box, false);
+				expect(
+					await selects.count(),
+					"a box behind another one was selected",
+				).toBe(0);
+
+				// visible: the same box in front of the other one
+				await lookThrough(page, box, blocker);
+				await hovers.clear();
+				await hoverNode(page, box);
+				expect(await hovers.hovered(box)).toBe(true);
+				if (kind === "gumball") {
+					await clickNode(page, box, false);
+					expect(await selects.count()).toBeGreaterThan(0);
+				}
+				expect(errors.errors()).toEqual([]);
+			},
+		},
+	],
+});
+
 export const interactionExampleScenarios: ScenarioActionConfig[] = [
 	...transformScenarios("rectangle"),
 	...transformScenarios("gumball"),
@@ -1447,6 +1549,8 @@ export const interactionExampleScenarios: ScenarioActionConfig[] = [
 	...drawingScenarios,
 	...interactionExampleExtraScenarios,
 	...multiParameterScenarios,
+	occludeScenarios("rectangle"),
+	occludeScenarios("gumball"),
 ].map((scenario) => ({
 	...scenario,
 	namedActions: scenario.namedActions?.map((action) => ({
