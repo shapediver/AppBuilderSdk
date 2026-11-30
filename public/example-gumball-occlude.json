@@ -48,8 +48,11 @@
 						"hover": true,
 						"hoverColor": "#0000ff",
 						"maximumSelection": 3,
-						"minimumSelection": 0,
-						"nameFilter": ["Boxes.box_translated"],
+						"minimumSelection": 1,
+						"nameFilter": [
+							"Boxes.box_translated",
+							"Boxes.box_transformed"
+						],
 						"occludeBySceneGeometry": true,
 						"objects": [],
 						"prompt": {

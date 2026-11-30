@@ -1490,9 +1490,9 @@ async function lookThrough(page: Page, front: string, back: string) {
 
 /**
  * SS-10716: `occludeBySceneGeometry` on a rectangle transform and a gumball
- * (`example-<kind>-occlude`: only box_translated is a candidate, nothing is
- * selected at the start). Seen through
- * another box, box_translated is neither hovered nor selected; seen in front
+ * (`example-<kind>-occlude`: box_original is not a candidate, the gumball
+ * also offers box_transformed because it selects a single candidate on
+ * its own). Seen through box_original, box_translated is neither hovered nor selected; seen in front
  * of it, it is hovered (and selected by a click on the gumball; the
  * exclusive rectangle preview puts its rotation handle on the center of the
  * box seen edge-on, which takes the click).
