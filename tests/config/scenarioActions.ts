@@ -133,8 +133,8 @@ import {
 	actionSlotsSelectionActions,
 } from "./scenarioActionSlots";
 import {scenarioCameraAssignNamedActions} from "./scenarioCameraAssign";
-import {failedComputationShowsMessageOnce} from "./scenarioFailedComputation";
 import {decimalplacesSettingActions} from "./scenarioDecimalplaces";
+import {failedComputationShowsMessageOnce} from "./scenarioFailedComputation";
 import {scenarioFilterableDatabaseNamedActions} from "./scenarioFilterableDatabase";
 import {scenarioFilterableDatabaseAllTypesNamedActions} from "./scenarioFilterableDatabaseAllTypes";
 import {scenarioFilterableDatabasePersistenceNamedActions} from "./scenarioFilterableDatabasePersistence";
@@ -509,16 +509,29 @@ export const scenarioActions: ScenarioActionConfig[] = [
 	{
 		// 3D anchor: click the canvas centre to open the anchor overlay.
 		// An empty click closes it again: the anchor is removed from the scene
-		// and added back with only its preview icon.
+		// and added back with only its preview icon. The anchor changes only
+		// the root's data, so the rest of the scene keeps its versions and is
+		// not converted again.
 		slug: "beta-anchor3d",
 		quickSuite: true,
 		actions: async (page, slug) => {
+			const childVersions = () =>
+				page.evaluate(() =>
+					(
+						(window as any).SDV.sceneTree.root.children as {
+							version: string;
+						}[]
+					).map((c) => c.version),
+				);
+			const before = await childVersions();
+			expect(before.length).toBeGreaterThan(0);
 			const pos = await viewportCoords(page, 0.5, 0.5);
 			await page.mouse.click(pos.x, pos.y);
 			await takeSnapshot(page, `${slug}-open`);
 			const empty = await viewportCoords(page, 0.95, 0.95);
 			await page.mouse.click(empty.x, empty.y);
 			await takeSnapshot(page, `${slug}-closed`);
+			expect(await childVersions()).toEqual(before);
 		},
 	},
 
