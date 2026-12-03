@@ -38,12 +38,16 @@ export const scenarioToolsApi: ScenarioApiActionConfig = {
 						"set_camera",
 						"get_camera",
 						"get_screenshot",
+						"list_export_definitions",
+						"request_export",
 						"get_output",
 					]),
 				);
 				expect(names).not.toContain("ask_user_question");
 				// get_metric was replaced by get_output
 				expect(names).not.toContain("get_metric");
+				expect(names).not.toContain("list_download_export_files");
+				expect(names).not.toContain("get_download_export_file");
 				const screenshot = listed.find(
 					(tool) => tool.name === "get_screenshot",
 				);
