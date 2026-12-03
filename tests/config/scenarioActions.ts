@@ -133,8 +133,8 @@ import {
 	actionSlotsSelectionActions,
 } from "./scenarioActionSlots";
 import {scenarioCameraAssignNamedActions} from "./scenarioCameraAssign";
-import {failedComputationShowsMessageOnce} from "./scenarioFailedComputation";
 import {decimalplacesSettingActions} from "./scenarioDecimalplaces";
+import {failedComputationShowsMessageOnce} from "./scenarioFailedComputation";
 import {scenarioFilterableDatabaseNamedActions} from "./scenarioFilterableDatabase";
 import {scenarioFilterableDatabaseAllTypesNamedActions} from "./scenarioFilterableDatabaseAllTypes";
 import {scenarioFilterableDatabasePersistenceNamedActions} from "./scenarioFilterableDatabasePersistence";
@@ -152,6 +152,7 @@ import {
 } from "./scenarioResetValue";
 import {scenarioSelectionActionNamedActions} from "./scenarioSelectionAction";
 import {scenarioSelectWidgetsNamedActions} from "./scenarioSelectWidgets";
+import {sessionTransformationsActions} from "./scenarioSessionTransformations";
 import {scenarioStringSelectNamedActions} from "./scenarioStringSelect";
 
 export interface ScenarioNamedAction {
@@ -688,6 +689,14 @@ export const scenarioActions: ScenarioActionConfig[] = [
 		slug: "example-actionSlots",
 		params: {g: "example-actionSlots.json"},
 		actions: actionSlotsActions,
+	},
+	{
+		// Self-contained settings JSON (`g`); sessions are in the file, so the
+		// spec must not also pass `?slug=` (that would create another session).
+		// SS-10247: `transformations` and `name` of App output sessions.
+		slug: "example-session-transformations",
+		params: {g: "example-session-transformations.json"},
+		actions: sessionTransformationsActions,
 	},
 	{
 		// Self-contained settings JSON (`g`); session is in the file, so the
