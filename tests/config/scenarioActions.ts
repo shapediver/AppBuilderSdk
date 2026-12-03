@@ -153,6 +153,7 @@ import {
 } from "./scenarioResetValue";
 import {scenarioSelectionActionNamedActions} from "./scenarioSelectionAction";
 import {scenarioSelectWidgetsNamedActions} from "./scenarioSelectWidgets";
+import {sessionTransformationsActions} from "./scenarioSessionTransformations";
 import {scenarioStringSelectNamedActions} from "./scenarioStringSelect";
 
 /** Count all SELECT_ON / SELECT_OFF events (UI and programmatic) from now on. */
@@ -1090,6 +1091,14 @@ export const scenarioActions: ScenarioActionConfig[] = [
 		slug: "example-actionSlots",
 		params: {g: "example-actionSlots.json"},
 		actions: actionSlotsActions,
+	},
+	{
+		// Self-contained settings JSON (`g`); sessions are in the file, so the
+		// spec must not also pass `?slug=` (that would create another session).
+		// SS-10247: `transformations` and `name` of App output sessions.
+		slug: "example-session-transformations",
+		params: {g: "example-session-transformations.json"},
+		actions: sessionTransformationsActions,
 	},
 	{
 		// Self-contained settings JSON (`g`); session is in the file, so the
