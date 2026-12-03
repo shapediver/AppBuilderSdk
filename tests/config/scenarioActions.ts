@@ -508,12 +508,17 @@ export const scenarioActions: ScenarioActionConfig[] = [
 
 	{
 		// 3D anchor: click the canvas centre to open the anchor overlay.
+		// An empty click closes it again: the anchor is removed from the scene
+		// and added back with only its preview icon.
 		slug: "beta-anchor3d",
 		quickSuite: true,
 		actions: async (page, slug) => {
 			const pos = await viewportCoords(page, 0.5, 0.5);
 			await page.mouse.click(pos.x, pos.y);
 			await takeSnapshot(page, `${slug}-open`);
+			const empty = await viewportCoords(page, 0.95, 0.95);
+			await page.mouse.click(empty.x, empty.y);
+			await takeSnapshot(page, `${slug}-closed`);
 		},
 	},
 
