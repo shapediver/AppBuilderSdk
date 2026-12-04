@@ -13,6 +13,16 @@
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 
+import * as ShapeDiverViewerSession from "@shapediver/viewer.session";
+import * as ShapeDiverViewerViewport from "@shapediver/viewer.viewport";
+
+// not window.SDV: AppBuilderBase sets that in an effect, after the viewport and sessions exist
+const SDV: any = Object.assign(
+	{},
+	ShapeDiverViewerSession,
+	ShapeDiverViewerViewport,
+);
+
 const params = new URLSearchParams(window.location.search);
 const mode = params.get("sddiag") ?? "full";
 const noInstancing = params.get("sddiag-noinst") === "1";
@@ -109,14 +119,6 @@ function gapLoop(now: number) {
 }
 requestAnimationFrame(gapLoop);
 
-async function waitForSdv(): Promise<any> {
-	for (;;) {
-		const sdv = (window as any).SDV;
-		if (sdv && sdv.addListener && sdv.EVENTTYPE) return sdv;
-		await wait(20);
-	}
-}
-
 const sumMs = (list: {duration: number}[]) =>
 	Math.round(list.reduce((s, e) => s + e.duration, 0));
 const fmt = (list: {start: number; duration: number}[], min: number) =>
@@ -129,8 +131,7 @@ const fmt = (list: {start: number; duration: number}[], min: number) =>
 		.join(", ") || "none";
 
 async function run() {
-	const SDV = await waitForSdv();
-	mark("viewer loaded " + SDV.version);
+	mark("diagnostics started, viewer " + SDV.version);
 	for (const type of [
 		"viewport.created",
 		"viewport.visible",
@@ -166,7 +167,14 @@ async function run() {
 		vp = Object.values(SDV.viewports || {})[0];
 		if (!vp?.threeJsCoreObjects) continue;
 		const r = vp.threeJsCoreObjects.renderer;
-		const visible = timeline.some((e) => e.text === "viewport.visible");
+		// the visible event can fire before SDV is on window, so also check the viewport itself
+		const visible =
+			vp.show === true ||
+			timeline.some((e) => e.text === "viewport.visible");
+		if (visible && !timeline.some((e) => /^viewport[. ]/.test(e.text)))
+			mark(
+				"viewport shown (event fired before the diagnostics listened)",
+			);
 		const quiet = performance.now() - lastLongTaskEnd > 3000;
 		if (
 			visible &&
@@ -267,7 +275,6 @@ function sceneStats(vp: any): string {
 					: o.material.uuid,
 			);
 	});
-	const SDV = (window as any).SDV;
 	let nodes = 0;
 	const countNodes = (n: any) => {
 		nodes++;
