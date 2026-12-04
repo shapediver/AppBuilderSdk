@@ -38,6 +38,7 @@ import {StringAttributeThemeProps} from "@AppBuilderLib/widgets/appbuilder/ui/at
 import {PARAMETER_TYPE} from "@shapediver/viewer.session";
 import ReactDOM from "react-dom/client";
 import AppBuilderBase from "~/AppBuilderBase";
+import "~/instruments/perfdiag";
 import {PlausibleTracker} from "~/instruments/plausible";
 import "~/instruments/sentry";
 import {setupWebVitalsTracking} from "~/instruments/webvitals";
