@@ -120,6 +120,7 @@
 
 import {expect, Page} from "@playwright/test";
 import * as path from "path";
+import {getStandardContainer} from "../helpers/appBuilderContainers";
 import {getParameterElement} from "../helpers/getParameterElement";
 import {routeSettingsHrefsToAppBase} from "../helpers/routeSettingsHrefsToAppBase";
 import {nodeScreenPoint} from "../helpers/sceneCoords";
@@ -133,8 +134,8 @@ import {
 	actionSlotsSelectionActions,
 } from "./scenarioActionSlots";
 import {scenarioCameraAssignNamedActions} from "./scenarioCameraAssign";
-import {failedComputationShowsMessageOnce} from "./scenarioFailedComputation";
 import {decimalplacesSettingActions} from "./scenarioDecimalplaces";
+import {failedComputationShowsMessageOnce} from "./scenarioFailedComputation";
 import {scenarioFilterableDatabaseNamedActions} from "./scenarioFilterableDatabase";
 import {scenarioFilterableDatabaseAllTypesNamedActions} from "./scenarioFilterableDatabaseAllTypes";
 import {scenarioFilterableDatabasePersistenceNamedActions} from "./scenarioFilterableDatabasePersistence";
@@ -673,6 +674,172 @@ export const scenarioActions: ScenarioActionConfig[] = [
 			expect(radius).not.toBe("0px");
 			expect(borderStyle).toBe("solid");
 			expect(shadow).toBe("none");
+		},
+	},
+	{
+		// Self-contained settings JSON (`g`); session is in the file, so the
+		// spec must not also pass `?slug=` (that would create a second session).
+		// SS-10797: wide markdown (table, long inline code / URL, code block)
+		// stays inside the text widget: tables and `pre` scroll inside it,
+		// inline content wraps, nothing widens the widget or its container.
+		slug: "example-markdown-overflow",
+		params: {g: "example-markdown-overflow.json"},
+		actions: async (page) => {
+			const container = getStandardContainer(page, "right");
+			const scrollContainers = container.locator(
+				".mantine-TableScrollContainer-scrollContainer",
+			);
+			await expect(scrollContainers).toHaveCount(3);
+			const widget = scrollContainers
+				.first()
+				.locator(
+					"xpath=ancestor::*[contains(@class,'mantine-Paper-root')][1]",
+				);
+			await expect(widget).toBeVisible();
+
+			const m = await widget.evaluate((paper) => {
+				const right = (el: Element) => el.getBoundingClientRect().right;
+				const scrollSelector =
+					".mantine-TableScrollContainer-scrollContainer";
+				const topLevel = (el: Element) => !el.closest("li");
+				const scrollers = [
+					...paper.querySelectorAll(scrollSelector),
+				].filter(topLevel);
+				const nestedScroller = paper.querySelector(
+					`li ${scrollSelector}`,
+				);
+				const nestedPre = paper.querySelector("li pre");
+				// a block's right edge doesn't move when content spills out
+				const liOverflows = [...paper.querySelectorAll("li")].map(
+					(li) => li.scrollWidth - li.clientWidth,
+				);
+				const info = (el: Element) => ({
+					scrollWidth: el.scrollWidth,
+					clientWidth: el.clientWidth,
+					right: right(el),
+				});
+				const smallScroller = scrollers[1];
+				const smallTable = smallScroller.querySelector("table")!;
+				const code = paper.querySelector("li code:not(pre code)");
+				const link = paper.querySelector(
+					'a[href^="https://example.com"]',
+				);
+				const pre = [...paper.querySelectorAll("pre")].find(topLevel);
+				const paragraphCode = [
+					...paper.querySelectorAll("p > code"),
+				].find(topLevel);
+				const paragraphWord = [...paper.querySelectorAll("p")].find(
+					(p) => p.textContent?.includes("wwwwwwwwww"),
+				);
+				return {
+					paragraphCode: paragraphCode ? info(paragraphCode) : null,
+					paragraphWord: paragraphWord ? info(paragraphWord) : null,
+					preOverflowX: pre ? getComputedStyle(pre).overflowX : null,
+					nestedPreOverflowX: nestedPre
+						? getComputedStyle(nestedPre).overflowX
+						: null,
+					liOverflows,
+					nestedScroller: nestedScroller
+						? info(nestedScroller)
+						: null,
+					nestedPre: nestedPre ? info(nestedPre) : null,
+					widgetRight: right(paper),
+					widget: info(paper),
+					markdownRoot: info(paper.firstElementChild!),
+					wideTable: info(scrollers[0]),
+					smallTable: info(smallScroller),
+					smallTableWidth: smallTable.getBoundingClientRect().width,
+					smallScrollerWidth:
+						smallScroller.getBoundingClientRect().width,
+					code: code ? info(code) : null,
+					link: link ? info(link) : null,
+					pre: pre ? info(pre) : null,
+				};
+			});
+			const containerMetrics = await container.evaluate((el) => ({
+				scrollWidth: el.scrollWidth,
+				clientWidth: el.clientWidth,
+			}));
+			const tolerance = 1;
+
+			// wide table scrolls inside the widget
+			expect(m.wideTable.scrollWidth).toBeGreaterThan(
+				m.wideTable.clientWidth,
+			);
+			expect(m.wideTable.right).toBeLessThanOrEqual(
+				m.widgetRight + tolerance,
+			);
+
+			// small table fits and fills its container
+			expect(m.smallTable.scrollWidth).toBeLessThanOrEqual(
+				m.smallTable.clientWidth + tolerance,
+			);
+			expect(
+				Math.abs(m.smallTableWidth - m.smallScrollerWidth),
+			).toBeLessThanOrEqual(2);
+			expect(
+				Math.abs(m.smallTableWidth - m.markdownRoot.clientWidth),
+			).toBeLessThanOrEqual(2);
+
+			// long inline code and a long word in plain paragraphs wrap
+			expect(m.paragraphCode).not.toBeNull();
+			expect(m.paragraphCode!.right).toBeLessThanOrEqual(
+				m.widgetRight + tolerance,
+			);
+			expect(m.paragraphWord).not.toBeNull();
+			expect(m.paragraphWord!.scrollWidth).toBeLessThanOrEqual(
+				m.paragraphWord!.clientWidth + tolerance,
+			);
+
+			// code blocks scroll rather than clip or grow
+			expect(m.preOverflowX).toBe("auto");
+			expect(m.nestedPreOverflowX).toBe("auto");
+
+			// long inline code and URL wrap inside the widget
+			expect(m.code).not.toBeNull();
+			expect(m.code!.right).toBeLessThanOrEqual(
+				m.widgetRight + tolerance,
+			);
+			expect(m.link).not.toBeNull();
+			expect(m.link!.right).toBeLessThanOrEqual(
+				m.widgetRight + tolerance,
+			);
+
+			// code block scrolls inside the widget
+			expect(m.pre).not.toBeNull();
+			expect(m.pre!.scrollWidth).toBeGreaterThan(m.pre!.clientWidth);
+			expect(m.pre!.right).toBeLessThanOrEqual(m.widgetRight + tolerance);
+
+			// code block and table nested in list items scroll inside the widget
+			expect(m.nestedPre).not.toBeNull();
+			expect(m.nestedPre!.scrollWidth).toBeGreaterThan(
+				m.nestedPre!.clientWidth,
+			);
+			expect(m.nestedPre!.right).toBeLessThanOrEqual(
+				m.widgetRight + tolerance,
+			);
+			expect(m.nestedScroller).not.toBeNull();
+			expect(m.nestedScroller!.scrollWidth).toBeGreaterThan(
+				m.nestedScroller!.clientWidth,
+			);
+			expect(m.nestedScroller!.right).toBeLessThanOrEqual(
+				m.widgetRight + tolerance,
+			);
+			expect(m.liOverflows.length).toBeGreaterThan(0);
+			for (const liOverflow of m.liOverflows) {
+				expect(liOverflow).toBeLessThanOrEqual(tolerance);
+			}
+
+			// nothing widens the widget or the container
+			expect(m.markdownRoot.scrollWidth).toBeLessThanOrEqual(
+				m.markdownRoot.clientWidth + tolerance,
+			);
+			expect(m.widget.scrollWidth).toBeLessThanOrEqual(
+				m.widget.clientWidth + tolerance,
+			);
+			expect(containerMetrics.scrollWidth).toBeLessThanOrEqual(
+				containerMetrics.clientWidth + tolerance,
+			);
 		},
 	},
 	{
