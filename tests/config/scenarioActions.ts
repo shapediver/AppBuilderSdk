@@ -120,6 +120,7 @@
 
 import {expect, Page} from "@playwright/test";
 import * as path from "path";
+import {getStandardContainer} from "../helpers/appBuilderContainers";
 import {getParameterElement} from "../helpers/getParameterElement";
 import {routeSettingsHrefsToAppBase} from "../helpers/routeSettingsHrefsToAppBase";
 import {nodeScreenPoint} from "../helpers/sceneCoords";
@@ -133,8 +134,8 @@ import {
 	actionSlotsSelectionActions,
 } from "./scenarioActionSlots";
 import {scenarioCameraAssignNamedActions} from "./scenarioCameraAssign";
-import {failedComputationShowsMessageOnce} from "./scenarioFailedComputation";
 import {decimalplacesSettingActions} from "./scenarioDecimalplaces";
+import {failedComputationShowsMessageOnce} from "./scenarioFailedComputation";
 import {scenarioFilterableDatabaseNamedActions} from "./scenarioFilterableDatabase";
 import {scenarioFilterableDatabaseAllTypesNamedActions} from "./scenarioFilterableDatabaseAllTypes";
 import {scenarioFilterableDatabasePersistenceNamedActions} from "./scenarioFilterableDatabasePersistence";
@@ -153,6 +154,25 @@ import {
 import {scenarioSelectionActionNamedActions} from "./scenarioSelectionAction";
 import {scenarioSelectWidgetsNamedActions} from "./scenarioSelectWidgets";
 import {scenarioStringSelectNamedActions} from "./scenarioStringSelect";
+
+/** Requests to OpenAI hosts the stub of the agent scenario does not cover. */
+const unexpectedOpenAiRequests = new WeakMap<Page, string[]>();
+
+const AGENT_MARKDOWN_OVERFLOW_REPLY = [
+	"### Exports",
+	"",
+	"| Name | UID | Path |",
+	"| --- | --- | --- |",
+	"| Export definition | 0123456789abcdef0123456789abcdef | C:/Users/someone/AppData/Local/Exports/very/long/folder/structure/export-definition.zip |",
+	"",
+	"- Saved to `C:/Users/someone/AppData/Local/Exports/very/long/folder/structure/export-definition-0123456789abcdef.zip` for later",
+	// long unbroken inline-code token: no `/` or `-` to break at
+	`- Hash \`${"0123456789abcdef".repeat(10)}\` end`,
+	"",
+	"```",
+	`const longLine = "${"a".repeat(200)}";`,
+	"```",
+].join("\n");
 
 export interface ScenarioNamedAction {
 	name: string;
@@ -673,6 +693,338 @@ export const scenarioActions: ScenarioActionConfig[] = [
 			expect(radius).not.toBe("0px");
 			expect(borderStyle).toBe("solid");
 			expect(shadow).toBe("none");
+		},
+	},
+	{
+		// Self-contained settings JSON (`g`); session is in the file, so the
+		// spec must not also pass `?slug=` (that would create a second session).
+		// SS-10797: wide markdown (table, long inline code / URL, code block)
+		// stays inside the text widget: tables and `pre` scroll inside it,
+		// inline content wraps, nothing widens the widget or its container.
+		slug: "example-markdown-overflow",
+		params: {g: "example-markdown-overflow.json"},
+		actions: async (page) => {
+			const container = getStandardContainer(page, "right");
+			const scrollContainers = container.locator(
+				".mantine-TableScrollContainer-scrollContainer",
+			);
+			await expect(scrollContainers).toHaveCount(3);
+			const widget = scrollContainers
+				.first()
+				.locator(
+					"xpath=ancestor::*[contains(@class,'mantine-Paper-root')][1]",
+				);
+			await expect(widget).toBeVisible();
+
+			const m = await widget.evaluate((paper) => {
+				const right = (el: Element) => el.getBoundingClientRect().right;
+				const scrollSelector =
+					".mantine-TableScrollContainer-scrollContainer";
+				const topLevel = (el: Element) => !el.closest("li");
+				const scrollers = [
+					...paper.querySelectorAll(scrollSelector),
+				].filter(topLevel);
+				const nestedScroller = paper.querySelector(
+					`li ${scrollSelector}`,
+				);
+				const nestedPre = paper.querySelector("li pre");
+				// a block's right edge doesn't move when content spills out
+				const liOverflows = [...paper.querySelectorAll("li")].map(
+					(li) => li.scrollWidth - li.clientWidth,
+				);
+				const info = (el: Element) => ({
+					scrollWidth: el.scrollWidth,
+					clientWidth: el.clientWidth,
+					right: right(el),
+				});
+				const smallScroller = scrollers[1];
+				const smallTable = smallScroller.querySelector("table")!;
+				const code = paper.querySelector("li code:not(pre code)");
+				const link = paper.querySelector(
+					'a[href^="https://example.com"]',
+				);
+				const pre = [...paper.querySelectorAll("pre")].find(topLevel);
+				const paragraphCode = [
+					...paper.querySelectorAll("p > code"),
+				].find(topLevel);
+				const paragraphWord = [...paper.querySelectorAll("p")].find(
+					(p) => p.textContent?.includes("wwwwwwwwww"),
+				);
+				return {
+					paragraphCode: paragraphCode ? info(paragraphCode) : null,
+					paragraphWord: paragraphWord ? info(paragraphWord) : null,
+					preOverflowX: pre ? getComputedStyle(pre).overflowX : null,
+					nestedPreOverflowX: nestedPre
+						? getComputedStyle(nestedPre).overflowX
+						: null,
+					liOverflows,
+					nestedScroller: nestedScroller
+						? info(nestedScroller)
+						: null,
+					nestedPre: nestedPre ? info(nestedPre) : null,
+					widgetRight: right(paper),
+					widget: info(paper),
+					markdownRoot: info(paper.firstElementChild!),
+					wideTable: info(scrollers[0]),
+					smallTable: info(smallScroller),
+					smallTableWidth: smallTable.getBoundingClientRect().width,
+					smallScrollerWidth:
+						smallScroller.getBoundingClientRect().width,
+					code: code ? info(code) : null,
+					link: link ? info(link) : null,
+					pre: pre ? info(pre) : null,
+				};
+			});
+			const containerMetrics = await container.evaluate((el) => ({
+				scrollWidth: el.scrollWidth,
+				clientWidth: el.clientWidth,
+			}));
+			const tolerance = 1;
+
+			// wide table scrolls inside the widget
+			expect(m.wideTable.scrollWidth).toBeGreaterThan(
+				m.wideTable.clientWidth,
+			);
+			expect(m.wideTable.right).toBeLessThanOrEqual(
+				m.widgetRight + tolerance,
+			);
+
+			// small table fits and fills its container
+			expect(m.smallTable.scrollWidth).toBeLessThanOrEqual(
+				m.smallTable.clientWidth + tolerance,
+			);
+			expect(
+				Math.abs(m.smallTableWidth - m.smallScrollerWidth),
+			).toBeLessThanOrEqual(2);
+			expect(
+				Math.abs(m.smallTableWidth - m.markdownRoot.clientWidth),
+			).toBeLessThanOrEqual(2);
+
+			// long inline code and a long word in plain paragraphs wrap
+			expect(m.paragraphCode).not.toBeNull();
+			expect(m.paragraphCode!.right).toBeLessThanOrEqual(
+				m.widgetRight + tolerance,
+			);
+			expect(m.paragraphWord).not.toBeNull();
+			expect(m.paragraphWord!.scrollWidth).toBeLessThanOrEqual(
+				m.paragraphWord!.clientWidth + tolerance,
+			);
+
+			// code blocks scroll rather than clip or grow
+			expect(m.preOverflowX).toBe("auto");
+			expect(m.nestedPreOverflowX).toBe("auto");
+
+			// long inline code and URL wrap inside the widget
+			expect(m.code).not.toBeNull();
+			expect(m.code!.right).toBeLessThanOrEqual(
+				m.widgetRight + tolerance,
+			);
+			expect(m.link).not.toBeNull();
+			expect(m.link!.right).toBeLessThanOrEqual(
+				m.widgetRight + tolerance,
+			);
+
+			// code block scrolls inside the widget
+			expect(m.pre).not.toBeNull();
+			expect(m.pre!.scrollWidth).toBeGreaterThan(m.pre!.clientWidth);
+			expect(m.pre!.right).toBeLessThanOrEqual(m.widgetRight + tolerance);
+
+			// code block and table nested in list items scroll inside the widget
+			expect(m.nestedPre).not.toBeNull();
+			expect(m.nestedPre!.scrollWidth).toBeGreaterThan(
+				m.nestedPre!.clientWidth,
+			);
+			expect(m.nestedPre!.right).toBeLessThanOrEqual(
+				m.widgetRight + tolerance,
+			);
+			expect(m.nestedScroller).not.toBeNull();
+			expect(m.nestedScroller!.scrollWidth).toBeGreaterThan(
+				m.nestedScroller!.clientWidth,
+			);
+			expect(m.nestedScroller!.right).toBeLessThanOrEqual(
+				m.widgetRight + tolerance,
+			);
+			expect(m.liOverflows.length).toBeGreaterThan(0);
+			for (const liOverflow of m.liOverflows) {
+				expect(liOverflow).toBeLessThanOrEqual(tolerance);
+			}
+
+			// nothing widens the widget or the container
+			expect(m.markdownRoot.scrollWidth).toBeLessThanOrEqual(
+				m.markdownRoot.clientWidth + tolerance,
+			);
+			expect(m.widget.scrollWidth).toBeLessThanOrEqual(
+				m.widget.clientWidth + tolerance,
+			);
+			expect(containerMetrics.scrollWidth).toBeLessThanOrEqual(
+				containerMetrics.clientWidth + tolerance,
+			);
+		},
+	},
+	{
+		// SS-10797: a wide table / long code line in an assistant reply of the
+		// agent widget must not widen the chat bubble. The LLM is stubbed with
+		// a Chat Completions response, so no OpenAI call and no real key.
+		slug: "example-agent-markdown-overflow",
+		params: {
+			g: "example-agent-markdown-overflow.json",
+			openaiApiKey: "e2e-fake-key",
+			// empty is not nullish: skips the VITE_LANGFUSE_* env fallback
+			langfusePublicKey: "",
+			langfuseSecretKey: "",
+		},
+		beforeGoto: async (page) => {
+			const unexpected: string[] = [];
+			unexpectedOpenAiRequests.set(page, unexpected);
+			// host only: the app's own langfuse module URLs must still load
+			await page.route(/^https?:\/\/[^/]*langfuse[^/]*\//i, (route) => {
+				unexpected.push(
+					`${route.request().method()} ${route.request().url()}`,
+				);
+				return route.abort();
+			});
+			await page.route(/^https:\/\/([^/]+\.)?openai\.com\//, (route) => {
+				const request = route.request();
+				const url = new URL(request.url());
+				const cors = {
+					"access-control-allow-origin": "*",
+					"access-control-allow-headers": "*",
+					"access-control-allow-methods": "POST, OPTIONS",
+				};
+				if (request.method() === "OPTIONS") {
+					return route.fulfill({status: 204, headers: cors});
+				}
+				if (
+					url.hostname !== "api.openai.com" ||
+					url.pathname !== "/v1/chat/completions"
+				) {
+					unexpected.push(`${request.method()} ${request.url()}`);
+					return route.abort();
+				}
+				return route.fulfill({
+					status: 200,
+					headers: cors,
+					contentType: "application/json",
+					body: JSON.stringify({
+						id: "chatcmpl-e2e",
+						object: "chat.completion",
+						created: 1700000000,
+						model: "gpt-4o-mini",
+						choices: [
+							{
+								index: 0,
+								finish_reason: "stop",
+								message: {
+									role: "assistant",
+									content: JSON.stringify({
+										summaryAndReasoning:
+											AGENT_MARKDOWN_OVERFLOW_REPLY,
+										parameterUpdates: [],
+									}),
+									refusal: null,
+								},
+							},
+						],
+						usage: {
+							prompt_tokens: 1,
+							completion_tokens: 1,
+							total_tokens: 2,
+						},
+					}),
+				});
+			});
+		},
+		actions: async (page) => {
+			const container = getStandardContainer(page, "right");
+			await container
+				.getByPlaceholder("Ask a question")
+				.fill("Show me the exports");
+			await container.getByRole("button", {name: "Go"}).click();
+
+			const scroller = container
+				.locator(".mantine-TableScrollContainer-scrollContainer")
+				.first();
+			await expect(scroller).toBeVisible({timeout: 30_000});
+			// the Paper around the markdown of the assistant message
+			const bubble = scroller.locator(
+				"xpath=ancestor::*[contains(@class,'mantine-Paper-root')][1]",
+			);
+
+			const m = await bubble.evaluate((paper) => {
+				const right = (el: Element) => el.getBoundingClientRect().right;
+				// the message area: the ScrollArea viewport clips the
+				// messages, so it is the real boundary (the widget card
+				// adds ~16px padding around it that overflow would hide in)
+				const area = paper.closest(".mantine-ScrollArea-viewport");
+				const scroller = paper.querySelector(
+					".mantine-TableScrollContainer-scrollContainer",
+				)!;
+				const pre = paper.querySelector("pre");
+				const codes = [
+					...paper.querySelectorAll("li code:not(pre code)"),
+				];
+				return {
+					areaFound: !!area,
+					widgetRight: area ? right(area) : 0,
+					codeCount: codes.length,
+					codeRights: codes.map(right),
+					bubbleRight: right(paper),
+					bubbleScrollWidth: paper.scrollWidth,
+					bubbleClientWidth: paper.clientWidth,
+					tableScrollWidth: scroller.scrollWidth,
+					tableClientWidth: scroller.clientWidth,
+					tableRight: right(scroller),
+					preOverflowX: pre ? getComputedStyle(pre).overflowX : null,
+					preRight: pre ? right(pre) : null,
+					preScrollWidth: pre?.scrollWidth ?? 0,
+					preClientWidth: pre?.clientWidth ?? 0,
+				};
+			});
+			const tolerance = 1;
+			// fail instead of silently passing against a missing boundary
+			expect(m.areaFound, "ScrollArea viewport around the bubble").toBe(
+				true,
+			);
+			// the boundary itself stays on the page, so it can't widen along
+			expect(m.widgetRight).toBeLessThanOrEqual(
+				page.viewportSize()!.width + tolerance,
+			);
+
+			// The message Paper is a flex item whose min-width is "auto"
+			// without `miw={0}`: it grows to the widest markdown content, so
+			// its right edge ends up past the widget (fails without the fix).
+			expect(m.bubbleRight).toBeLessThanOrEqual(
+				m.widgetRight + tolerance,
+			);
+			// Soft check: the Paper's own content doesn't overflow it. Without
+			// the fix the Paper is already widened, so this alone would pass.
+			expect(m.bubbleScrollWidth).toBeLessThanOrEqual(
+				m.bubbleClientWidth + tolerance,
+			);
+			// The table scrolls inside the Paper. Without the fix the scroll
+			// container grows with the table, so it would not overflow at all.
+			expect(m.tableScrollWidth).toBeGreaterThan(m.tableClientWidth);
+			expect(m.tableRight).toBeLessThanOrEqual(m.widgetRight + tolerance);
+			// Fenced code scrolls: same reasoning, the `pre` would grow with
+			// its longest line instead of scrolling.
+			expect(m.preOverflowX).toBe("auto");
+			expect(m.preScrollWidth).toBeGreaterThan(m.preClientWidth);
+			expect(m.preRight).not.toBeNull();
+			expect(m.preRight!).toBeLessThanOrEqual(m.widgetRight + tolerance);
+			// Long inline code (a path with break points and a 160-char
+			// unbroken token) is an inline box: its right edge grows with the
+			// text unless the Paper is constrained and the code wraps.
+			expect(m.codeCount).toBe(2);
+			for (const codeRight of m.codeRights) {
+				expect(codeRight).toBeLessThanOrEqual(
+					m.widgetRight + tolerance,
+				);
+			}
+
+			expect(
+				unexpectedOpenAiRequests.get(page),
+				"requests to OpenAI or Langfuse that the stub does not cover",
+			).toEqual([]);
 		},
 	},
 	{
