@@ -5,6 +5,7 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
+  dompurify: ^3.5.1
   minimatch@10: ^11.0.1
 
 importers:
@@ -1424,16 +1425,16 @@ packages:
     engines: {node: '>=20.19.0 <22.0.0 || >=22.12.0 <23.0.0 || >=23.2.0'}
 
   '@shapediver/api.platform-api-dto-v1@3.0.3':
-    resolution: {integrity: sha512-28rC8osjF4+HAhq+ozis5ZuRh+GommedTlX6xxSiTuQU97hEwDcGLkrk3p9X1pq9W22Gff7S7PBpyFoniBhp6Q==}
+    resolution: {integrity: sha512-28rC8osjF4+HAhq+ozis5ZuRh+GommedTlX6xxSiTuQU97hEwDcGLkrk3p9X1pq9W22Gff7S7PBpyFoniBhp6Q==, tarball: https://npm.pkg.github.com/download/@shapediver/api.platform-api-dto-v1/3.0.3/6368f776f3ed83eacf5abab9f95cbabcd2617790}
 
   '@shapediver/sdk.geometry-api-sdk-v2@4.2.2':
-    resolution: {integrity: sha512-Eqz3xuVFgeTiGncI5ZzjxLs39scaffndzEGv6dyT/4nULBlVR1pdU/d7SRAcawhl/5UcTFlJExVlorwv/d/Lug==}
+    resolution: {integrity: sha512-Eqz3xuVFgeTiGncI5ZzjxLs39scaffndzEGv6dyT/4nULBlVR1pdU/d7SRAcawhl/5UcTFlJExVlorwv/d/Lug==, tarball: https://npm.pkg.github.com/download/@shapediver/sdk.geometry-api-sdk-v2/4.2.2/66d485d9335fd510273a1d693b648a28288f934a}
 
   '@shapediver/sdk.geometry-api-sdk-v2@4.4.0':
-    resolution: {integrity: sha512-zWJFfvTPQkTa3y1A31gdR/Os0eNZL06RNHguUliUNyaroBHF/woi70myP23ThiAx642EQ1elLCrlXVbfC/86GQ==}
+    resolution: {integrity: sha512-zWJFfvTPQkTa3y1A31gdR/Os0eNZL06RNHguUliUNyaroBHF/woi70myP23ThiAx642EQ1elLCrlXVbfC/86GQ==, tarball: https://npm.pkg.github.com/download/@shapediver/sdk.geometry-api-sdk-v2/4.4.0/e07cec661814e10e53eb3a92b02458bae69f7ce2}
 
   '@shapediver/sdk.platform-api-sdk-v1@3.0.3':
-    resolution: {integrity: sha512-sGqJHPie2wlD1+5Fdx24WNBfxvwcCnBZXE9aWO1mZI185ofG+FWaIV8W13whVB85kb/kL+vjMDJlKH16cM+cbQ==}
+    resolution: {integrity: sha512-sGqJHPie2wlD1+5Fdx24WNBfxvwcCnBZXE9aWO1mZI185ofG+FWaIV8W13whVB85kb/kL+vjMDJlKH16cM+cbQ==, tarball: https://npm.pkg.github.com/download/@shapediver/sdk.platform-api-sdk-v1/3.0.3/91cf31aae061ebc82cd03e88a196a08b6b9c72b9}
     engines: {node: '>=18'}
 
   '@shapediver/sdk.sdtf-core@1.7.4':
@@ -1451,10 +1452,10 @@ packages:
     hasBin: true
 
   '@shapediver/sdk.stargate-sdk-core@1.4.0':
-    resolution: {integrity: sha512-tfOij08mz917JOFFCbW1Tbi4xmYSmcoi9EsR7qFSipIKXXtzpk62Vxq4dJTqBGDc60RBEdGQvSzPZxBF/lpKnA==}
+    resolution: {integrity: sha512-tfOij08mz917JOFFCbW1Tbi4xmYSmcoi9EsR7qFSipIKXXtzpk62Vxq4dJTqBGDc60RBEdGQvSzPZxBF/lpKnA==, tarball: https://npm.pkg.github.com/download/@shapediver/sdk.stargate-sdk-core/1.4.0/2709d09541cedcb78654cb4346285f8e799ce586}
 
   '@shapediver/sdk.stargate-sdk-v1@1.7.0':
-    resolution: {integrity: sha512-pDfXkjSx4yg/wnrwJm1E4SVDWu9KKlU25hY93vA7e/o9q9n2xThG3ajD7F+jF7MwB2xG6vmOZRsAEnxxsL9d1g==}
+    resolution: {integrity: sha512-pDfXkjSx4yg/wnrwJm1E4SVDWu9KKlU25hY93vA7e/o9q9n2xThG3ajD7F+jF7MwB2xG6vmOZRsAEnxxsL9d1g==, tarball: https://npm.pkg.github.com/download/@shapediver/sdk.stargate-sdk-v1/1.7.0/3d528cc918043f3965b722b09873130b0b33ecce}
 
   '@shapediver/viewer.api.general@3.23.0-next.85':
     resolution: {integrity: sha512-sB67GEwNnImXWPg+P9yBNrFQsYEhvGC0oNUgYL6dpxL6UrJ83uqLGEsZOxQeHIhbVDlrMfQgDNptvDqEJi2XLA==, tarball: https://npm.pkg.github.com/download/@shapediver/viewer.api.general/3.23.0-next.85/f80eaae1de89fb407bce855fae049c6f3a82b1e9}
@@ -1556,7 +1557,7 @@ packages:
     resolution: {integrity: sha512-l6MKu9QzwxMmmjph8icFYQc0biaT43W2Uw31P1Bs+JsE/axEDt+KEnTv4/zpGIGaeCvA8QYJw0YinHtX3KMhJg==, tarball: https://npm.pkg.github.com/download/@shapediver/viewer.shared.types/3.23.0-next.85/a32e878b1376c7a2267e05a342fe59472f5b4ac5}
 
   '@shapediver/viewer.utils.mime-type@1.1.0':
-    resolution: {integrity: sha512-KssQEsaUYiLkMCtbW/vd0CxjmP/8REAUejKL+fvjOrp1Z98MED31wYPeVbOXstFOtrCOdhMGM6mFIN2I4DMzfw==}
+    resolution: {integrity: sha512-KssQEsaUYiLkMCtbW/vd0CxjmP/8REAUejKL+fvjOrp1Z98MED31wYPeVbOXstFOtrCOdhMGM6mFIN2I4DMzfw==, tarball: https://npm.pkg.github.com/download/@shapediver/viewer.utils.mime-type/1.1.0/9bb9eb82ce3b2c71836a370d50aa570abcc65ec6}
 
   '@shapediver/viewer.viewport@3.23.0-next.85':
     resolution: {integrity: sha512-CxvE8hSRVMJmrOiRs94czO9/zs59t7DN69kJhtB1rHoHNnUoeqgRsIgX0l0ygjVa2yq2R47QTdsL1tXj2Jm/Ug==, tarball: https://npm.pkg.github.com/download/@shapediver/viewer.viewport/3.23.0-next.85/0bbd36478cd2eb671bc4aa6bcf3f8b4bdc7582eb}
@@ -2555,8 +2556,8 @@ packages:
   dom-helpers@5.2.1:
     resolution: {integrity: sha512-nRCa7CK3VTrM2NmGkIy4cbK7IZlgBE/PYMn55rrXefr5xXDP0LdtfPnblFDoVdcAfslJ7or6iqAUnx0CCGIWQA==}
 
-  dompurify@3.4.17:
-    resolution: {integrity: sha512-B/pSlYVHQ58kqISD/yDjuJ1yfzI34m1gF4lAod2bwSRhiN4K5Cl3H8Af7hqB2PmTL911tdEudnnXn5FnhRoz0w==}
+  dompurify@3.5.1:
+    resolution: {integrity: sha512-9fRTM0QJhaSDzR2y4Ym59AW3J3wvNIsQrFQmDilCsExEA/Daks2t5UXh75tE38PB7v8S2/3+JP1UT89Zo9YvEg==}
 
   dot-case@3.0.4:
     resolution: {integrity: sha512-Kv5nKlh6yRrdrGvxeJ2e5y2eRUpkUosIW4A2AS38zwSz27zu7ufDwQPi5Jhs3XAlGNetl3bmnGhQsMtkKJnj3w==}
@@ -2914,6 +2915,7 @@ packages:
   glob@13.0.6:
     resolution: {integrity: sha512-Wjlyrolmm8uDpm/ogGyXZXb1Z+Ca2B8NbJwqBVg0axK9GbBeoS7yGV6vjXnYdGm6X53iehEuxxbyiKp8QmN4Vw==}
     engines: {node: 18 || 20 || >=22}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   globals@17.13.0:
     resolution: {integrity: sha512-RwMTC61u7hrG3ZJMkZQOK4JLJrKS8QtoTii63EmWvFXHqycY9FObBJQCbsLxSO8kjKhWE5kV1GC+Vb1g3RI0Zg==}
@@ -6549,7 +6551,7 @@ snapshots:
       '@shapediver/viewer.shared.build-data': 3.23.0-next.85
       '@shapediver/viewer.shared.types': 3.23.0-next.85
       '@types/ua-parser-js': 0.7.39
-      dompurify: 3.4.17
+      dompurify: 3.5.1
       gl-matrix: 3.4.4
       ua-parser-js: 1.0.39
       uuid: 14.0.0
@@ -7608,7 +7610,7 @@ snapshots:
       '@babel/runtime': 7.29.10
       csstype: 3.2.3
 
-  dompurify@3.4.17:
+  dompurify@3.5.1:
     optionalDependencies:
       '@types/trusted-types': 2.0.7
 
