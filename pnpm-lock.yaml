@@ -1388,6 +1388,7 @@ packages:
   '@sentry/cli@3.8.2':
     resolution: {integrity: sha512-JbB/UTBPRQREkI6CaxD8Cs0ppNc3YT8CROgRV7WeaqPn7mZOAgTYqtcxiW/OF7OquOIHUd0u6gu2vL+g5ITdHQ==}
     engines: {node: '>= 18'}
+    deprecated: Use the sentry package instead.
     hasBin: true
 
   '@sentry/conventions@0.27.0':
@@ -1425,16 +1426,16 @@ packages:
     engines: {node: '>=20.19.0 <22.0.0 || >=22.12.0 <23.0.0 || >=23.2.0'}
 
   '@shapediver/api.platform-api-dto-v1@3.0.3':
-    resolution: {integrity: sha512-28rC8osjF4+HAhq+ozis5ZuRh+GommedTlX6xxSiTuQU97hEwDcGLkrk3p9X1pq9W22Gff7S7PBpyFoniBhp6Q==, tarball: https://npm.pkg.github.com/download/@shapediver/api.platform-api-dto-v1/3.0.3/6368f776f3ed83eacf5abab9f95cbabcd2617790}
+    resolution: {integrity: sha512-28rC8osjF4+HAhq+ozis5ZuRh+GommedTlX6xxSiTuQU97hEwDcGLkrk3p9X1pq9W22Gff7S7PBpyFoniBhp6Q==}
 
   '@shapediver/sdk.geometry-api-sdk-v2@4.2.2':
-    resolution: {integrity: sha512-Eqz3xuVFgeTiGncI5ZzjxLs39scaffndzEGv6dyT/4nULBlVR1pdU/d7SRAcawhl/5UcTFlJExVlorwv/d/Lug==, tarball: https://npm.pkg.github.com/download/@shapediver/sdk.geometry-api-sdk-v2/4.2.2/66d485d9335fd510273a1d693b648a28288f934a}
+    resolution: {integrity: sha512-Eqz3xuVFgeTiGncI5ZzjxLs39scaffndzEGv6dyT/4nULBlVR1pdU/d7SRAcawhl/5UcTFlJExVlorwv/d/Lug==}
 
   '@shapediver/sdk.geometry-api-sdk-v2@4.4.0':
-    resolution: {integrity: sha512-zWJFfvTPQkTa3y1A31gdR/Os0eNZL06RNHguUliUNyaroBHF/woi70myP23ThiAx642EQ1elLCrlXVbfC/86GQ==, tarball: https://npm.pkg.github.com/download/@shapediver/sdk.geometry-api-sdk-v2/4.4.0/e07cec661814e10e53eb3a92b02458bae69f7ce2}
+    resolution: {integrity: sha512-zWJFfvTPQkTa3y1A31gdR/Os0eNZL06RNHguUliUNyaroBHF/woi70myP23ThiAx642EQ1elLCrlXVbfC/86GQ==}
 
   '@shapediver/sdk.platform-api-sdk-v1@3.0.3':
-    resolution: {integrity: sha512-sGqJHPie2wlD1+5Fdx24WNBfxvwcCnBZXE9aWO1mZI185ofG+FWaIV8W13whVB85kb/kL+vjMDJlKH16cM+cbQ==, tarball: https://npm.pkg.github.com/download/@shapediver/sdk.platform-api-sdk-v1/3.0.3/91cf31aae061ebc82cd03e88a196a08b6b9c72b9}
+    resolution: {integrity: sha512-sGqJHPie2wlD1+5Fdx24WNBfxvwcCnBZXE9aWO1mZI185ofG+FWaIV8W13whVB85kb/kL+vjMDJlKH16cM+cbQ==}
     engines: {node: '>=18'}
 
   '@shapediver/sdk.sdtf-core@1.7.4':
@@ -1452,10 +1453,10 @@ packages:
     hasBin: true
 
   '@shapediver/sdk.stargate-sdk-core@1.4.0':
-    resolution: {integrity: sha512-tfOij08mz917JOFFCbW1Tbi4xmYSmcoi9EsR7qFSipIKXXtzpk62Vxq4dJTqBGDc60RBEdGQvSzPZxBF/lpKnA==, tarball: https://npm.pkg.github.com/download/@shapediver/sdk.stargate-sdk-core/1.4.0/2709d09541cedcb78654cb4346285f8e799ce586}
+    resolution: {integrity: sha512-tfOij08mz917JOFFCbW1Tbi4xmYSmcoi9EsR7qFSipIKXXtzpk62Vxq4dJTqBGDc60RBEdGQvSzPZxBF/lpKnA==}
 
   '@shapediver/sdk.stargate-sdk-v1@1.7.0':
-    resolution: {integrity: sha512-pDfXkjSx4yg/wnrwJm1E4SVDWu9KKlU25hY93vA7e/o9q9n2xThG3ajD7F+jF7MwB2xG6vmOZRsAEnxxsL9d1g==, tarball: https://npm.pkg.github.com/download/@shapediver/sdk.stargate-sdk-v1/1.7.0/3d528cc918043f3965b722b09873130b0b33ecce}
+    resolution: {integrity: sha512-pDfXkjSx4yg/wnrwJm1E4SVDWu9KKlU25hY93vA7e/o9q9n2xThG3ajD7F+jF7MwB2xG6vmOZRsAEnxxsL9d1g==}
 
   '@shapediver/viewer.api.general@3.23.1':
     resolution: {integrity: sha512-VeHZzZJUWgt6eXeTb7q/NEsZqaxVHXFpyoy30ZMYiezFwGXYw1tomLB2NKz95BYx50LdbuZ3ABzl/X7AJkOVBQ==}
@@ -1557,7 +1558,7 @@ packages:
     resolution: {integrity: sha512-bVXlnhh50kPDVBFrMVXR9Lei1KMnhmmWdyLY32pEMg66jepDA+k4ZCVFaBuPewVhDKyy500pBEx8YqXbpF+NJg==}
 
   '@shapediver/viewer.utils.mime-type@1.1.0':
-    resolution: {integrity: sha512-KssQEsaUYiLkMCtbW/vd0CxjmP/8REAUejKL+fvjOrp1Z98MED31wYPeVbOXstFOtrCOdhMGM6mFIN2I4DMzfw==, tarball: https://npm.pkg.github.com/download/@shapediver/viewer.utils.mime-type/1.1.0/9bb9eb82ce3b2c71836a370d50aa570abcc65ec6}
+    resolution: {integrity: sha512-KssQEsaUYiLkMCtbW/vd0CxjmP/8REAUejKL+fvjOrp1Z98MED31wYPeVbOXstFOtrCOdhMGM6mFIN2I4DMzfw==}
 
   '@shapediver/viewer.viewport@3.23.1':
     resolution: {integrity: sha512-6p80ynkS2/Q19gj4FUvgwhEsTZtEyFilHZGzNp1jBLHzwgPM0oHYUzCZn/gzg6EWsv0GgIF5eqEA37FOiBIdLA==}
