@@ -1438,6 +1438,162 @@ const suspendScenarios: ScenarioActionConfig[] = [
 	},
 ];
 
+/**
+ * SS-10021: `selectionColor` with `merge: true` changes only the given
+ * properties of the material of each selected object (here the color, the
+ * other properties of its own material stay). Needs a Viewer with merge
+ * support (3.24.0-next.89 or later). Older Viewers make App Builder log a
+ * warning and use the replace effect, so the
+ * scenario fails on the warning (caught by a console listener from before
+ * page load) and when the selection entry is not a merge entry (the Viewer
+ * adds a `remerge` callback only to those). Boxes without a material of their
+ * own are merged onto the viewport default material, so their properties are
+ * not compared; the merge onto an object's own material is covered by the
+ * Viewer e2e test. Selecting alone leaves Confirm disabled.
+ */
+const mergeWarnings: string[] = [];
+
+const selectionMergeScenarios: ScenarioActionConfig[] = [
+	{
+		slug: "example-rectangle-selection-merge",
+		params: {g: "example-rectangle-selection-merge.json"},
+		// The control parses the effect at app load and the Viewer warning is
+		// logged once (see interactionEffects.ts), so listen before the page loads.
+		beforeGoto: async (page) => {
+			mergeWarnings.length = 0;
+			page.on("console", (message) => {
+				const text = message.text();
+				if (text.includes('uses "merge"')) mergeWarnings.push(text);
+			});
+		},
+		namedActions: [
+			{
+				name: "merge: select a box, the effect merges into its material",
+				run: async (page, slug) => {
+					const puts = trackCustomizations(page);
+					const errors = collectPageErrors(page);
+					await expect(confirmButton(page)).toHaveCount(0);
+					await startTransformButton(page).click();
+					await expect(cancelButton(page)).toBeVisible();
+					await clickNode(page, BOX);
+					// a selection alone is not a change
+					await expect(confirmButton(page)).toBeDisabled();
+					expect(
+						mergeWarnings,
+						"the Viewer does not support merge (needs 3.23.2)",
+					).toEqual([]);
+					// the selection effect material (red) is a new material of the box's own
+					// class that keeps its other properties (a replaced one is built from the definition)
+					const merged = await page.evaluate((name) => {
+						const SDV = (window as any).SDV;
+						// "#rrggbb[aa]", 0xrrggbb or [r, g, b] (0..1 or 0..255) to "rrggbb"
+						const hex = (color: any): string => {
+							const h = (n: number) =>
+								Math.round(n).toString(16).padStart(2, "0");
+							if (typeof color === "string")
+								return color
+									.replace(/^(#|0x)/i, "")
+									.toLowerCase()
+									.slice(0, 6);
+							if (typeof color === "number")
+								return color.toString(16).padStart(6, "0");
+							if (Array.isArray(color)) {
+								const rgb = color.slice(0, 3);
+								const scale = rgb.every((c: number) => c <= 1)
+									? 255
+									: 1;
+								return rgb
+									.map((c: number) => h(c * scale))
+									.join("");
+							}
+							return String(color);
+						};
+						const props = (material: any) => ({
+							roughness: material?.roughness,
+							metalness: material?.metalness,
+							opacity: material?.opacity,
+							transparent: material?.transparent,
+							alphaMode: material?.alphaMode,
+							ior: material?.ior,
+							clearcoat: material?.clearcoat,
+							emissiveness: hex(material?.emissiveness),
+							hasMap: !!material?.map,
+							hasEmissiveMap: !!material?.emissiveMap,
+							hasNormalMap: !!material?.normalMap,
+						});
+						const geometries: any[] = [];
+						for (const session of Object.values(
+							SDV.sessions,
+						) as any[]) {
+							for (const node of session.node?.getNodesByName(
+								name,
+							) ?? [])
+								node.traverse((n: any) => {
+									for (const data of n.data ?? [])
+										if (
+											(data.effectMaterials ?? [])
+												.length > 0
+										)
+											geometries.push(data);
+								});
+						}
+						return geometries.map((data) => {
+							const entry = data.effectMaterials.find(
+								(e: any) => hex(e.material?.color) === "ff0000",
+							);
+							const selected = entry?.material;
+							const original = props(data.material);
+							const effect = props(selected);
+							const hasOwn = !!data.material;
+							return {
+								// only entries of a merge effect have a remerge callback
+								merged: typeof entry?.remerge === "function",
+								found: !!selected,
+								differs:
+									!!selected && selected !== data.material,
+								// without a material of its own the merge goes onto the
+								// viewport default material, so there is nothing to compare
+								sameClass:
+									!hasOwn ||
+									(!!selected &&
+										selected.constructor ===
+											data.material.constructor),
+								original,
+								effect,
+								keepsProperties:
+									!hasOwn ||
+									JSON.stringify(original) ===
+										JSON.stringify(effect),
+								colors: data.effectMaterials.map((e: any) =>
+									hex(e.material?.color),
+								),
+							};
+						});
+					}, BOX);
+					expect(
+						merged.length,
+						"no geometry with effect materials on the box",
+					).toBeGreaterThan(0);
+					for (const geometry of merged)
+						expect(
+							geometry,
+							"merged effect material",
+						).toMatchObject({
+							found: true,
+							merged: true,
+							differs: true,
+							sameClass: true,
+							keepsProperties: true,
+						});
+					await takeSnapshot(page, `${slug}-selected`);
+					await expectNoCustomization(page, puts, 0);
+					expect(errors.errors()).toEqual([]);
+				},
+			},
+		],
+	},
+];
+
 /** Counts the selections made by the user (SELECT_ON and MULTI_SELECT_ON). */
 async function trackSelects(page: Page) {
 	await page.evaluate(() => {
@@ -1546,6 +1702,7 @@ export const interactionExampleScenarios: ScenarioActionConfig[] = [
 	...exclusiveRectangleScenarios,
 	...exclusiveAutomaticScenarios,
 	...suspendScenarios,
+	...selectionMergeScenarios,
 	...drawingScenarios,
 	...interactionExampleExtraScenarios,
 	...multiParameterScenarios,
