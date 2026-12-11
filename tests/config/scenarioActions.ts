@@ -155,6 +155,29 @@ import {scenarioSelectionActionNamedActions} from "./scenarioSelectionAction";
 import {scenarioSelectWidgetsNamedActions} from "./scenarioSelectWidgets";
 import {scenarioStringSelectNamedActions} from "./scenarioStringSelect";
 
+/** Count all SELECT_ON / SELECT_OFF events (UI and programmatic) from now on. */
+async function countSelectEvents(page: Page) {
+	await page.evaluate(() => {
+		const w = window as any;
+		const SDV = w.SDV;
+		w.__selectOn = 0;
+		w.__selectOff = 0;
+		SDV.addListener(
+			SDV.EVENTTYPE_INTERACTION.SELECT_ON,
+			() => w.__selectOn++,
+		);
+		SDV.addListener(
+			SDV.EVENTTYPE_INTERACTION.SELECT_OFF,
+			() => w.__selectOff++,
+		);
+	});
+	return () =>
+		page.evaluate(() => {
+			const w = window as any;
+			return {on: w.__selectOn as number, off: w.__selectOff as number};
+		});
+}
+
 /** Requests to OpenAI hosts the stub of the agent scenario does not cover. */
 const unexpectedOpenAiRequests = new WeakMap<Page, string[]>();
 
@@ -573,8 +596,16 @@ export const scenarioActions: ScenarioActionConfig[] = [
 
 			// click on one of the attributes
 			const pos = await viewportCoords(page, 0.872, 0.545);
+			const selectCounts = await countSelectEvents(page);
 			await page.mouse.click(pos.x, pos.y);
+			await expect
+				.poll(async () => (await selectCounts()).on)
+				.toBeGreaterThan(0);
 			await takeSnapshot(page, `${slug}-attribute-clicked`);
+			// let late re-applied selections (React effects) arrive before counting
+			await page.waitForTimeout(1000);
+			// SS-10884: one click must lead to exactly one SELECT_ON (no re-applied selection)
+			expect(await selectCounts()).toEqual({on: 1, off: 0});
 		},
 	},
 	{
