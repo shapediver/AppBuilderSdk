@@ -612,8 +612,9 @@ export const scenarioActions: ScenarioActionConfig[] = [
 
 			await takeSnapshot(page, `${slug}-attributes-visible`);
 
-			// click on one of the attributes
-			const pos = await viewportCoords(page, 0.872, 0.545);
+			// click on one of the attributes: the center of sphere "68", projected
+			// at runtime (Viewer 3.24 frames this scene farther away)
+			const pos = await nodeScreenPoint(page, "68", [0.5, 0.5, 0.5]);
 			const selectCounts = await countSelectEvents(page);
 			await page.mouse.click(pos.x, pos.y);
 			await expect
