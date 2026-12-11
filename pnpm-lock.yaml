@@ -5,6 +5,7 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
+  dompurify: ^3.5.1
   minimatch@10: ^11.0.1
 
 importers:
@@ -54,32 +55,32 @@ importers:
         specifier: 1.7.0
         version: 1.7.0
       '@shapediver/viewer.features.attribute-visualization':
-        specifier: 3.23.0
-        version: 3.23.0
+        specifier: 3.23.1
+        version: 3.23.1
       '@shapediver/viewer.features.drawing-tools':
-        specifier: 3.23.0
-        version: 3.23.0
+        specifier: 3.23.1
+        version: 3.23.1
       '@shapediver/viewer.features.interaction':
-        specifier: 3.23.0
-        version: 3.23.0
+        specifier: 3.23.1
+        version: 3.23.1
       '@shapediver/viewer.features.transformation-tools':
-        specifier: 3.23.0
-        version: 3.23.0
+        specifier: 3.23.1
+        version: 3.23.1
       '@shapediver/viewer.session':
-        specifier: 3.23.0
-        version: 3.23.0
+        specifier: 3.23.1
+        version: 3.23.1
       '@shapediver/viewer.shared.global-access-objects':
-        specifier: 3.23.0
-        version: 3.23.0
+        specifier: 3.23.1
+        version: 3.23.1
       '@shapediver/viewer.shared.types':
-        specifier: 3.23.0
-        version: 3.23.0
+        specifier: 3.23.1
+        version: 3.23.1
       '@shapediver/viewer.utils.mime-type':
         specifier: 1.1.0
         version: 1.1.0
       '@shapediver/viewer.viewport':
-        specifier: 3.23.0
-        version: 3.23.0
+        specifier: 3.23.1
+        version: 3.23.1
       '@tanstack/match-sorter-utils':
         specifier: 9.2.6
         version: 9.2.6
@@ -176,7 +177,7 @@ importers:
         version: 8.72.1(eslint@10.13.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
       '@vitejs/plugin-react':
         specifier: 6.1.2
-        version: 6.1.2(vite@8.3.5(@types/node@24.19.1)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))
+        version: 6.1.2(vite@8.3.7(@types/node@24.19.1)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))
       dotenv:
         specifier: 18.0.9
         version: 18.0.9
@@ -229,14 +230,14 @@ importers:
         specifier: ^8.72.1
         version: 8.72.1(eslint@10.13.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@6.0.3)
       vite:
-        specifier: 8.3.5
-        version: 8.3.5(@types/node@24.19.1)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1)
+        specifier: 8.3.7
+        version: 8.3.7(@types/node@24.19.1)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1)
       vite-bundle-analyzer:
         specifier: 1.3.9
         version: 1.3.9
       vite-plugin-svgr:
         specifier: 5.2.0
-        version: 5.2.0(supports-color@8.1.1)(typescript@6.0.3)(vite@8.3.5(@types/node@24.19.1)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))
+        version: 5.2.0(supports-color@8.1.1)(typescript@6.0.3)(vite@8.3.7(@types/node@24.19.1)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))
       web-vitals:
         specifier: 6.2.3
         version: 6.2.3
@@ -471,11 +472,20 @@ packages:
   '@emnapi/core@1.10.0':
     resolution: {integrity: sha512-yq6OkJ4p82CAfPl0u9mQebQHKPJkY7WrIuk205cTYnYe+k2Z8YBh11FrbRG/H6ihirqcacOgl2BIO8oyMQLeXw==}
 
+  '@emnapi/core@2.0.0-beta.2':
+    resolution: {integrity: sha512-MzCVoWtcg4Pm2B3je5mMvYMvj3MmBKw+fU7vbsJc9/iT8ip6/eYIHo/Dsm/mr+wsHB6SEyJDuxB09Yy6r/8+4A==}
+
   '@emnapi/runtime@1.10.0':
     resolution: {integrity: sha512-ewvYlk86xUoGI0zQRNq/mC+16R1QeDlKQy21Ki3oSYXNgLb45GV1P6A0M+/s6nyCuNDqe5VpaY84BzXGwVbwFA==}
 
+  '@emnapi/runtime@2.0.0-beta.2':
+    resolution: {integrity: sha512-JcrSPzPvZuNZvJqPTF9Fw25LbOJ8avzFVlaf2grmH4Cku0oGP47tRgqPZadcfj3YoZMHkFVnCYFbQM8I+i5QEw==}
+
   '@emnapi/wasi-threads@1.2.1':
     resolution: {integrity: sha512-uTII7OYF+/Mes/MrcIOYp5yOtSMLBWSIoLPpcgwipoiKbli6k322tcoFsxoIIxPDqW01SQGAgko4EzZi2BNv2w==}
+
+  '@emnapi/wasi-threads@2.2.0':
+    resolution: {integrity: sha512-JP7OYH38Q7+pyTAe14raZHLQIK7BDKbdwji+Xi3pcd/6QkJYQH3SX4wu6EplGrGJWRepoNzedfm0G3B9Z4e9Rw==}
 
   '@emotion/babel-plugin@11.13.5':
     resolution: {integrity: sha512-pxHCpT2ex+0q+HH91/zsdHkw/lXd468DIN2zvfvLtPKLLMo6gQj7oLObq8PhkrxOZb/gGCq03S3Z7PDhS8pduQ==}
@@ -1083,8 +1093,8 @@ packages:
   '@oxc-project/types@0.152.0':
     resolution: {integrity: sha512-oM/5rLBm2tPkg0iBgkH/FOeR3PCDpY19GTgAZjMFM8h9WI9VW7cLgzp6nwtarYKmovavIQZ+Fe/RKX/8C8O/Rw==}
 
-  '@oxc-project/types@0.155.0':
-    resolution: {integrity: sha512-SeE8JPwW1xs1tHeNycjUtUBdhorRa8o4jlvjwk49R7/Z291i+4DQa7JJIgOm/TaYQZx+QrPQbVJ/9c8dMIZN8Q==}
+  '@oxc-project/types@0.156.0':
+    resolution: {integrity: sha512-1Duyg48TdJNdyhEB8Xn1L36bT9Pv6GUtlKjHxOys8xkaF/rQq3XJE+bAurSK/AgIz5mGFsb77cn9Pb20+WCScw==}
 
   '@parcel/watcher-android-arm64@2.6.0':
     resolution: {integrity: sha512-trgpLSCKRC/huFjXX/Smh+0sWe4+YtKfktIToiMl59ghz7z+qkH6kMvNnUbLyRs9N11t8l4svSCs1+5B3rOAhA==}
@@ -1195,98 +1205,103 @@ packages:
       react-redux:
         optional: true
 
-  '@rolldown/binding-android-arm-eabi@1.2.15':
-    resolution: {integrity: sha512-aLcgK9gIJ3YRvrrtfSBbRa27F5WrpiTaPulnFpsHPxpUHgFlSgnU4854MHwoRGEBhfRJDWCS2WQ7lIjskE9Olw==}
+  '@rolldown/binding-android-arm-eabi@1.2.19':
+    resolution: {integrity: sha512-e+Ebe0WT+9tbXmNKPIiC8YrWAHYwug3m6i4p3rZGGulfZri1jtI4HslT+OZnFf/OIHowWF71DTlHwXBP2SiA7A==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm]
     os: [android]
 
-  '@rolldown/binding-android-arm64@1.2.15':
-    resolution: {integrity: sha512-xD7DdZCrbThKuxNg7ooQmvp07ys4J/pnSEMTG3/OdOWl6daC67m/Q4fL78sRHMxTH/N4fGUbYhcPM0MF5WFHkg==}
+  '@rolldown/binding-android-arm64@1.2.19':
+    resolution: {integrity: sha512-hOombrTJ+szt2ciEzS7oCA78lMPBgF5UMQWCJIyNfnrI7GLl8HYoFqCnpL2gcPOaXMqryGCU5ExdQKyDDcC+yA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [android]
 
-  '@rolldown/binding-darwin-arm64@1.2.15':
-    resolution: {integrity: sha512-m2WuQ6r0B4OTYxyPpNLtXaMRbRDUbG8YQV2Q3KTdSSK8Th6KHCnC8jVCJt8bvYeSB5WivkkNbc85mKadaSdOxA==}
+  '@rolldown/binding-darwin-arm64@1.2.19':
+    resolution: {integrity: sha512-XoMA2pwCKGTQzUjPgtRwkedH4WmXhdIPKT6l6oOxd1PUbNodGI6DcBekgN7EC//+x3pfBYX/qL1gNmZAqivw5g==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [darwin]
 
-  '@rolldown/binding-darwin-x64@1.2.15':
-    resolution: {integrity: sha512-5RtnsHM36nodM9WbMy+zip0LGS/G+y5wro5RHrpOlr4ac24+1zSi9kiV2MP1myZeZ/ifEHfulQcWjnAXzc2C2A==}
+  '@rolldown/binding-darwin-x64@1.2.19':
+    resolution: {integrity: sha512-zo8EsSSwMZCY/e+fRnGaX02YGgvJD0yvhNi/9hpGPA2MJ9ZF8dPCw75UGfpI6OpQ/myR/dIYmogRvqiZD0TrXg==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [darwin]
 
-  '@rolldown/binding-freebsd-x64@1.2.15':
-    resolution: {integrity: sha512-g3l09pyFqhu+135JKkbkwiKGQmwU5hUMUPJ4VdBADvuqR8d33L6H578rh8m7rtxbdp+VmX/+nzI7nvhSZlzpUQ==}
+  '@rolldown/binding-freebsd-x64@1.2.19':
+    resolution: {integrity: sha512-O8ISAOfI1nj7AuBPd30FSF47z7f7lzlk5poQVGgiikvQuGEBFYvW8ki+UEnT+YJPnNGjQzn304klt4O9FUE7mA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [freebsd]
 
-  '@rolldown/binding-linux-arm-gnueabihf@1.2.15':
-    resolution: {integrity: sha512-nIe3VugI97nGQtspPxDqA4sXMUpeiocKIP/CqpY/u/vgbT+alX+cVxu1C/oVBPKg4feNTmYovE91v4DgXvXNwQ==}
+  '@rolldown/binding-linux-arm-gnueabihf@1.2.19':
+    resolution: {integrity: sha512-/lYCba5NO0yq4S0jGMH8QTBtkvQxoXjoQWzF5BcWp9MjB9jxVRD1GQDNofkVjcOj30DWyhLIN/4Oe60JKzaONw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm]
     os: [linux]
 
-  '@rolldown/binding-linux-arm64-gnu@1.2.15':
-    resolution: {integrity: sha512-iTBjXx+B5QSvgI89lJfmqh4wTh8NabR1YZIIN3hNx4zSG0EVfVqkOvLulNpG4251pbd6/IAmZ/LefVk1Y4rPhw==}
+  '@rolldown/binding-linux-arm64-gnu@1.2.19':
+    resolution: {integrity: sha512-pm/apFMBnSbFb3O6nG5pHO1iqHhZrjGDFEjSm+ot9J17XXPvH9L90y5h+jgfHCE+Qdlsvy8qKEcU4VKxgjD+vA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [linux]
     libc: [glibc]
 
-  '@rolldown/binding-linux-arm64-musl@1.2.15':
-    resolution: {integrity: sha512-uN26XOnVR7rqQupG3V9oAG2EGGatWjcJHOeDOHUFCh4TBWmP2tHTFoVN13aYbwfm0aHqJAEmcwhAu6sooIjfqQ==}
+  '@rolldown/binding-linux-arm64-musl@1.2.19':
+    resolution: {integrity: sha512-K1SmQp3FFichn8oqrNIwvFoZ5wcvjC7goBzpaMNvLf9FZc+QB/QvLmnpJZgAAGHiD980tP8FZZnXk2K94rvlxg==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [linux]
     libc: [musl]
 
-  '@rolldown/binding-linux-ppc64-gnu@1.2.15':
-    resolution: {integrity: sha512-9nWkcdd+H+XhaA3fQIwpHnKIrfx/PQ6rO0pivr78Og07tXlUlctBBJoEYLPfhTmCR/QxEVdn6uPjHV5SymPhdw==}
+  '@rolldown/binding-linux-ppc64-gnu@1.2.19':
+    resolution: {integrity: sha512-I0xwD57jP/3A7+5UPZin2w8Y7XHEmEM5zqpYZOcQ45MlNW6tUJUziymV3yRr7rL4vwyfEcRsRksC4a7Kc08p5Q==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [ppc64]
     os: [linux]
     libc: [glibc]
 
-  '@rolldown/binding-linux-s390x-gnu@1.2.15':
-    resolution: {integrity: sha512-Ggh0ciFjLwIusLSLz7LZYEaGdxOAUJXI+Qu5JCbhPJJHEt8vP+IjRATTJheiJsdzzTYgUiHUiw3X1Ea3ZpMBdA==}
+  '@rolldown/binding-linux-s390x-gnu@1.2.19':
+    resolution: {integrity: sha512-BrtEHT24SNXj9HiXqy+s/kXiSiQGt6EKCPUlRirAoIioVxKGnbXBUEkbZASAei7iZJB0/Ynm+0JP00Ipx7AnSw==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [s390x]
     os: [linux]
     libc: [glibc]
 
-  '@rolldown/binding-linux-x64-gnu@1.2.15':
-    resolution: {integrity: sha512-FHg60rS6DBePAYZ9X9F67x+JObFdmgn6tupA1C/a3B+CufFmTD4mX+e8M75tCiAO3foR/6xwVBI0KQiI7sn/rw==}
+  '@rolldown/binding-linux-x64-gnu@1.2.19':
+    resolution: {integrity: sha512-rm75/9DkHKeU2WnA8w4X94WGYgLlDCFCfkQC+4bguVJmC/jvDRv2B+2wLOYhyE0fVuv7//Ckk39OoOufyCu76Q==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
 
-  '@rolldown/binding-linux-x64-musl@1.2.15':
-    resolution: {integrity: sha512-/cvV/7v5VGz/moiz0XKRj2dE8DzsKyhIu1KpOvJGPjRywg3yscON889UGvAe8zfiJLHup7VLjBduoGWi3HusWQ==}
+  '@rolldown/binding-linux-x64-musl@1.2.19':
+    resolution: {integrity: sha512-irh/4+iYFM4GAzpluDErgjz89bj6NDtqqMAG/6O1LG38Ed3NpyebzCpcVNkFW8uhy+/3/BocUvnXDR33CXWe9A==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [linux]
     libc: [musl]
 
-  '@rolldown/binding-openharmony-arm64@1.2.15':
-    resolution: {integrity: sha512-MyzC5Hrv/sm+Z7TSGKP/j8001RO2xQm1zOpCNVL4j0cY/VhBZviludA2YFQ7i4lH6ZAXxQm0lcMdBzM+99mE7w==}
+  '@rolldown/binding-openharmony-arm64@1.2.19':
+    resolution: {integrity: sha512-+KWTWNoPt+CfSq94CiceWu3yPE+QzkaG+phPyz9G60tmZLwfQkcA4AeksafzvJAw4pvg1mcd5a1TkUqVv0s4JA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [openharmony]
 
-  '@rolldown/binding-win32-arm64-msvc@1.2.15':
-    resolution: {integrity: sha512-+PgYiS+AH5omy6L45ZLxybasauJaj3M8buoT83D+nzPmCayXlxUV9hydhciCKVyIg0B/v0BtXPDE1uGqNwCPpg==}
+  '@rolldown/binding-wasm32-wasi@1.2.19':
+    resolution: {integrity: sha512-7EH+skOsl5qpWnK0vzamgJFhOv1cwxQpsxm8tI883K9fur5c27p8q87fzEO6BbBPabA2/+s/zR63/pLc137iOg==}
+    engines: {node: ^20.19.0 || ^22.13.0 || >=23.5.0}
+    cpu: [wasm32]
+
+  '@rolldown/binding-win32-arm64-msvc@1.2.19':
+    resolution: {integrity: sha512-3Q1Yg1Q7tEvBWoZf5rFvG/GKZQPgwfru+p4wBajDfJFBs0SHCpL++dfTjW9gyAKd1T7ZpIYvdaUax7Pa/IhFVQ==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [arm64]
     os: [win32]
 
-  '@rolldown/binding-win32-x64-msvc@1.2.15':
-    resolution: {integrity: sha512-HFZd2QNQYn1JbIi+Hpd7H+r/lkWxcfIu28nirZ6eCn2LafuvmExMlb/P96Sfx5tf7pPArw39IdhmCF8vmV+NhQ==}
+  '@rolldown/binding-win32-x64-msvc@1.2.19':
+    resolution: {integrity: sha512-y/sqRRc6d7hECzOFc5n3LSeqctmIp9mMjY1Kq4s14uLPd/LZ4z7i1zrW6fMtp2mPeuQIC4e6ULMcwQzMomqQag==}
     engines: {node: ^20.19.0 || >=22.12.0}
     cpu: [x64]
     os: [win32]
@@ -1373,6 +1388,7 @@ packages:
   '@sentry/cli@3.8.2':
     resolution: {integrity: sha512-JbB/UTBPRQREkI6CaxD8Cs0ppNc3YT8CROgRV7WeaqPn7mZOAgTYqtcxiW/OF7OquOIHUd0u6gu2vL+g5ITdHQ==}
     engines: {node: '>= 18'}
+    deprecated: Use the sentry package instead.
     hasBin: true
 
   '@sentry/conventions@0.27.0':
@@ -1442,113 +1458,113 @@ packages:
   '@shapediver/sdk.stargate-sdk-v1@1.7.0':
     resolution: {integrity: sha512-pDfXkjSx4yg/wnrwJm1E4SVDWu9KKlU25hY93vA7e/o9q9n2xThG3ajD7F+jF7MwB2xG6vmOZRsAEnxxsL9d1g==}
 
-  '@shapediver/viewer.api.general@3.23.0':
-    resolution: {integrity: sha512-KhbH63nUFMZYOhOHphTCwlGVdwRkXC7NuWJKJlTRsJrnxP3J2N/Td21c1HDClTNZj/QyNIw9yu7c/XI+BaJB+g==}
+  '@shapediver/viewer.api.general@3.23.1':
+    resolution: {integrity: sha512-VeHZzZJUWgt6eXeTb7q/NEsZqaxVHXFpyoy30ZMYiezFwGXYw1tomLB2NKz95BYx50LdbuZ3ABzl/X7AJkOVBQ==}
 
-  '@shapediver/viewer.creation-control-center.session@3.23.0':
-    resolution: {integrity: sha512-xbfYOiDIV8dTIyEMFBfv2f3NXJf4rgaqkbtz9dqJpGzjLepr1YiTiYAwR11xNyzD8pv+TretFSxV1qaViOWcTw==}
+  '@shapediver/viewer.creation-control-center.session@3.23.1':
+    resolution: {integrity: sha512-oCIzHmfcBiJTKFyhEf7Z9OkS6WIDaYrfrBUBZjfc41UA4vIxk3ZoxtqAjCxTTe7K0vZYNHz1w+MGRKLNHQ6M7w==}
 
-  '@shapediver/viewer.creation-control-center.viewport@3.23.0':
-    resolution: {integrity: sha512-BKHHzRbKWhcn/ZW3ExhT+4HX1Lg/mZpV4rzAjB/kABoFFV8lWT/Vjj5mEarj7XqXB3+sjfxT5HO9pgqinMX3wg==}
+  '@shapediver/viewer.creation-control-center.viewport@3.23.1':
+    resolution: {integrity: sha512-Fqi3ev+nnav/6/vIZZvOLXjz+PHS0vkF6VFlwAwzmYfKnxEOAqtQbl6FoqniRme74E3vx1MFs9FqL2a6hJ+wbg==}
 
-  '@shapediver/viewer.data-engine.data-engine@3.23.0':
-    resolution: {integrity: sha512-iRmeOCdPwm3RMEKFrQzyBf0LgFb0UqujjtcKMrzCSpfUsVz62Y3pKoHbbwCVcgXSmoQ6xddJGUaYpc64Rt4M8Q==}
+  '@shapediver/viewer.data-engine.data-engine@3.23.1':
+    resolution: {integrity: sha512-ixJ0UAdbeUGfXpIeKOPe04Wgdj5K/WvtLrx/eyfLBQrA7MWe/gdoCjfF9ZwaaFw8J05jaRIynO+A/d7hb15CeQ==}
 
-  '@shapediver/viewer.data-engine.geometry-engine@3.23.0':
-    resolution: {integrity: sha512-wKfgV8FM4fsqqpl5914cqBzdeeM0P/56+hskCnBqnWBQUW+dj6uRSL4kQ1T14V5QXOWRxy0yWYDHCYsI70R6tQ==}
+  '@shapediver/viewer.data-engine.geometry-engine@3.23.1':
+    resolution: {integrity: sha512-AVxsvQY4SAGPnHUneo2SoBsKFa71MTMR0tkJLtmkEUpJ9otCTHlxz8Ud1wgIqbJ5wmmM3Ln18x1u1S1Q6wMUjQ==}
 
-  '@shapediver/viewer.data-engine.gltf-converter@3.23.0':
-    resolution: {integrity: sha512-I3c1jVtyko/WTeNVrcoi/w5FYtVZzjEqwAoy941pYY3K0k0HJSfSOxsdqu1JmSCmzETuIdh72MxUhX53Bx4Jiw==}
+  '@shapediver/viewer.data-engine.gltf-converter@3.23.1':
+    resolution: {integrity: sha512-BjtPn3z4qhudixeFr3SwdUlSIdBK4cyzp8+WfO0FXux+Q8JDxQUS57jxrbAhgl5fL29Mm/ssFLh7xs/D9vf9Eg==}
 
-  '@shapediver/viewer.data-engine.html-element-anchor-engine@3.23.0':
-    resolution: {integrity: sha512-vvlg7xC0reKMZ2rUvX13Blrq0Re6HBaxis9LlVDcUUKwP8P8XaP6aWQmGuh+oC+ZHveSHJYBQbvTCgoNbS2vIw==}
+  '@shapediver/viewer.data-engine.html-element-anchor-engine@3.23.1':
+    resolution: {integrity: sha512-bR+2GPikSU/CX5vMKoboS0tNzbYyI3CN6lZt2I1mxooCt0VsEyQV0v69QLks7aeU1DJb+t5H6okfwSWjLJM2vQ==}
 
-  '@shapediver/viewer.data-engine.material-database-engine@3.23.0':
-    resolution: {integrity: sha512-ikt8n1peAQgTcBW8TAhF6kJz6U/tQ16efoycI/ThoKILq+tD3MN9Fxf/7BlT1/XciV78iMaGkAAplT0OHUE1Dw==}
+  '@shapediver/viewer.data-engine.material-database-engine@3.23.1':
+    resolution: {integrity: sha512-TBxbUCWWDJzh2yuaSt4dnw4XNxDKF3Dgkv2UdyZ8dNxUsCpN7eNuECAAImSW9Peg+bm1sntZtm/7qeS/sAO07Q==}
 
-  '@shapediver/viewer.data-engine.material-engine@3.23.0':
-    resolution: {integrity: sha512-fEqXlsiYNaC6uKLLIq3zKM2uFL1QAU30LzxWUou3IMWhCkPokoV/7fhZ1DVsJefl12BuPDL905YaJOyp7luN5A==}
+  '@shapediver/viewer.data-engine.material-engine@3.23.1':
+    resolution: {integrity: sha512-lT3eSL9o/X9Bxui9uX1avQMhqJj3a4S24bCiU3fdVcnvK5rno99pu9cE1T4ZB9EWI8Lt+0lmCtX5BUsIl2PerA==}
 
-  '@shapediver/viewer.data-engine.sdtf-engine@3.23.0':
-    resolution: {integrity: sha512-woVZdxR6TJ+OXXjAIXZJtRJ7IceW4h6G9FA+2arrr1ScjHuHdguARl3oGJLY3do+dI4y66HVBc7Lb2oqMWBUqQ==}
+  '@shapediver/viewer.data-engine.sdtf-engine@3.23.1':
+    resolution: {integrity: sha512-zRjsqxkFOLOigNYcF9ZZfHv+khVq8XWbr+EaFPv7l4Mev0RYmVsovHxexLnGy2xUfd27kgEGayFgXT1wArs0Mw==}
 
-  '@shapediver/viewer.data-engine.tag3d-engine@3.23.0':
-    resolution: {integrity: sha512-YhV5zqbpH/j1u3OSPZC882oeopkUSRwrjH4a1IM2vqBeOSVlRRQ1Z48YuY/MYkRQAx+/F9efHPW1TiheMx2RAQ==}
+  '@shapediver/viewer.data-engine.tag3d-engine@3.23.1':
+    resolution: {integrity: sha512-Q4dBU3Th5m35/iLGXMdUfSogmNF/I7kti6Rehp8Fd+Px/ZXYz3a77+TfzoNPzcX/9VrY1CoJqpdIMH/hubOrMQ==}
 
-  '@shapediver/viewer.features.attribute-visualization@3.23.0':
-    resolution: {integrity: sha512-1l/jZd7cEybmQ9OgNwIRt36at5zMgJiZr1jJlke4Kzpl6oyidMwjdQSZ59Qd5TsSXpTaOU6dIOt+9r3Bsc+yzw==}
+  '@shapediver/viewer.features.attribute-visualization@3.23.1':
+    resolution: {integrity: sha512-NUwc+lA1CYZtUSZlRY70RCiYGTELLbJktizy/EBZBe+6wXCXSlWYdNzUu46npX4YyCIrTFHkkRXyi2l86AmH5A==}
 
-  '@shapediver/viewer.features.drawing-tools@3.23.0':
-    resolution: {integrity: sha512-F5DeNIPNmUBODV+Qnyp6n8fPoQuqt2cuTOSApXJucbNFAp1LkSHwhgyG2tdPLVr1IgQphMrlJfr7rAkAQ24BDA==}
+  '@shapediver/viewer.features.drawing-tools@3.23.1':
+    resolution: {integrity: sha512-I1HLOGf7N02WfKEYPgG/vCnpkK7Ty7pRvFRD5Na5a13ud0V5FTes/J5JIw07KgId+f9lS54wzaNhpHkUWIQyug==}
 
-  '@shapediver/viewer.features.interaction@3.23.0':
-    resolution: {integrity: sha512-R/djtx6pPla9PeGiQeA0oXxg0hGpDfYYhNnQsvX1EntZKm9k1L7lr1FJ09HXJIubxxLEbcvH2u1QdDlvzatibQ==}
+  '@shapediver/viewer.features.interaction@3.23.1':
+    resolution: {integrity: sha512-+LzF6dhQO80Fny6tz+z0U1sNNkMwj5bunaNmT69rSRqQ/T+/MMUjORfXuqiWs2UPb9JBquSmje61MAmsUP9U6w==}
 
-  '@shapediver/viewer.features.transformation-tools@3.23.0':
-    resolution: {integrity: sha512-3XHZ0qO70wiVFOwVIi+fp7+ipUV3Og4NrBDPbUxW1F7+qXnvTqHkoBMCr0RjdciruxWEs94luOUMPvIrL3OeRg==}
+  '@shapediver/viewer.features.transformation-tools@3.23.1':
+    resolution: {integrity: sha512-Jgyi67WhsNoJlBOR7nHLnaEqLgNLRXDGhPGNA+UESRpPEzUB036zeFBxK+u1fc0JnemHbYbi3hENLf5qUKgV7Q==}
 
-  '@shapediver/viewer.rendering-engine.animation-engine@3.23.0':
-    resolution: {integrity: sha512-+MM+4gwAo/nk2N5VXLsweNtFIxskcDTVBYwJcjGE0DQodgUSIynwDH2XBnL+m+MDXP0SypvQeKCHp+BV9F8ELA==}
+  '@shapediver/viewer.rendering-engine.animation-engine@3.23.1':
+    resolution: {integrity: sha512-ccfTIUCoayviCI7pm1kZH/WhJ6yHQZbbn2UfrSfnVAw/pjDC6NJbGx4cHcCt3GDVrKpEVgk6Pf0jWmf7F7OrIg==}
 
-  '@shapediver/viewer.rendering-engine.animation-frame-engine@3.23.0':
-    resolution: {integrity: sha512-GydsKZHcrN9sq7txw0aPZtZ3416HQQ6I/UJ/wk7pF6Zg9+sX7X5kUcNEAAUDDUo4ZRps5f68fGOr9xz/SLAUNQ==}
+  '@shapediver/viewer.rendering-engine.animation-frame-engine@3.23.1':
+    resolution: {integrity: sha512-7azhoCHepAVwScbR1W4eWcs9mKh6DzGL/Ss1B0Y66kLu7JHqYrASZei6nj1/1VClcwPKmTMlABE0IdPyQATuxw==}
 
-  '@shapediver/viewer.rendering-engine.camera-engine@3.23.0':
-    resolution: {integrity: sha512-oqEUt0Pdruv5l4OaIJd7dw66YSt1jFoHCJA7uKNS1fSf80E0ZcPoxYVdWl530LNXmgdeyEhEYehNkuDHjvhM3g==}
+  '@shapediver/viewer.rendering-engine.camera-engine@3.23.1':
+    resolution: {integrity: sha512-Nw/rAiuLSuGp+V5eCp0fuiZy27GxKZ7JhVGpEO/Tpkr7fGzfK5EWRGyk/7u8jFMqG7AyfVFkpfz7faSrirbVAQ==}
 
-  '@shapediver/viewer.rendering-engine.canvas-engine@3.23.0':
-    resolution: {integrity: sha512-LK2Gf1Y9AFIP42AwDUg0K25s5OSfE/2U3NlQJzJUZtxXUDdPAK6XlzA5pxGY+H34bHpLf2bF++DKykQ5qb4UVw==}
+  '@shapediver/viewer.rendering-engine.canvas-engine@3.23.1':
+    resolution: {integrity: sha512-pTQPaRfPJTPKspMzoJuSXjrlbPuISHPorAY4YISsa4GPSgySWfEqccc5iiooO3OL8M15mpBpfYFZNOmAMxMe1A==}
 
-  '@shapediver/viewer.rendering-engine.intersection-engine@3.23.0':
-    resolution: {integrity: sha512-UwIgxDaSzYVoISCl0uze8OAnKqu71dvbDCjAo6CguNFtMRtPtSmgtHq0yKBMN2JODb4tNgDwFQn70+tGzt5HPQ==}
+  '@shapediver/viewer.rendering-engine.intersection-engine@3.23.1':
+    resolution: {integrity: sha512-L8t29fp/Vn3xuOZ2O3TZWmlYG13SLGRBQ8kZslSJvTMAilmOIhdVtU8AHrsEXfIgdclDuATGn+RViGRz0JEhTw==}
 
-  '@shapediver/viewer.rendering-engine.intersection-restriction-engine@3.23.0':
-    resolution: {integrity: sha512-jnuWTywKB17ibDgvBkjaysrCl8Jn+5plFnktPxSXujhAoRYGt4C1MUPqm5WpEdUdQWT/owF3OUa18sg3FrGLmA==}
+  '@shapediver/viewer.rendering-engine.intersection-restriction-engine@3.23.1':
+    resolution: {integrity: sha512-mG9i/1o2pNVVJo/tYIrGrOHsJqQB1tYQylUe2Um/dZU6koa8FQp0gMxlIGTUJDwwDTfRVGXhmH97pVhKVaUleA==}
 
-  '@shapediver/viewer.rendering-engine.light-engine@3.23.0':
-    resolution: {integrity: sha512-2Ar1z/aFA9izL1tQZmesDvH2QSrYhkNVi5+p4IK3C/0HwVCo+BsKdf6/3CGVPExJ0j5TTMaUz1Ohi7IA0o6s3A==}
+  '@shapediver/viewer.rendering-engine.light-engine@3.23.1':
+    resolution: {integrity: sha512-LfxXvu0iYMYNazUCAeex08mDI0jkNHMoRyGRPK9hJqz079ySzC/RBpjgRM0s/ku7a7eHAcsI9edu0tFR2YTc0A==}
 
-  '@shapediver/viewer.rendering-engine.rendering-engine-threejs@3.23.0':
-    resolution: {integrity: sha512-Tnp+NHvwnLo1mUBzXpuhjFlIcF9++w8hOGLnhuejq25E8mEONJpoz72rtK8enDkFGAvWdPD/KpgaCE+ditLc5g==}
+  '@shapediver/viewer.rendering-engine.rendering-engine-threejs@3.23.1':
+    resolution: {integrity: sha512-WdtX0fLghwnBYvc0woQU7ZA9BEhz1GElumxHLHYS9lvk905700uZylgvOVxX1P8VvuU9F4Nk7XoWBmuf99uIqQ==}
 
-  '@shapediver/viewer.rendering-engine.rendering-engine@3.23.0':
-    resolution: {integrity: sha512-10nNdVjpgdBdVEanYAudPlKIMQrm/aYjh60OmahrPOnjB7E9pY8wqtRiAyX6dUAPuF5bsXQ4bGjJ1ahJm6DzSg==}
+  '@shapediver/viewer.rendering-engine.rendering-engine@3.23.1':
+    resolution: {integrity: sha512-3aH0SKRHH40Owq77B9qzl0x/+8vwIw1tqDdQWwGgSHqMiu2wBlrXjxpfwnsZu2C9DihQfNiwx6ZcdE2kloVFFA==}
 
-  '@shapediver/viewer.session-engine.session-engine@3.23.0':
-    resolution: {integrity: sha512-j1AtSBVC3tV+eUF0PnAElmI7/gZUQeuyMAbdZWy1xUEeucCUjfDTDaUKGN/LRQXN9y+P1dD5yowH37U695e5Dw==}
+  '@shapediver/viewer.session-engine.session-engine@3.23.1':
+    resolution: {integrity: sha512-wKf04AddELJrdCZLcrJWl3ConD/d4mFIHQT+ryJIc0NCBB1hKZ+AacuZ+lnewW4N0Wb/Uqlrc/MbAU7pcLyVuA==}
 
-  '@shapediver/viewer.session@3.23.0':
-    resolution: {integrity: sha512-KOAmIlVeSwFbba/3TVlrkOyO2OJ3rFInxMFQ2vDhUX+2UaudbAWQ/Cs2Vx+NZ2I2aeYbwswrBnrYU+GFbfZFOg==}
+  '@shapediver/viewer.session@3.23.1':
+    resolution: {integrity: sha512-N6cfJODX9jCmHs9h3Mq0wLBMkR1NAj0GQcywkxBiLBnLq8QJtZiXCAy+hwM9w7pbqfsO4tKwkQqSCAaLHHNhRQ==}
 
   '@shapediver/viewer.settings@1.3.3':
     resolution: {integrity: sha512-d3pWiKguYFM5tjHYrrCM1ZkHzhFOAAq5EFbwUTsnq4vYOT60NvrBwoC/fYJr2G4ZYszF39cgLMt4htbqygzdYg==}
 
-  '@shapediver/viewer.shared.build-data@3.23.0':
-    resolution: {integrity: sha512-BJX8amgDaBuLjDkJEO20fqrUJEN4zyAqqRwypa50W+SixnADfWk2VdjPyBbH69Px2deDgoU6/MJA2Qx3qBsdLA==}
+  '@shapediver/viewer.shared.build-data@3.23.1':
+    resolution: {integrity: sha512-DKkMLVh5ZRxyS2/kHqMv6FRFmu8fSEsxlbwHQ+vfg9feMkKOCBsEabhj9ArMKXA8r1LwgIXv7nMyMxO6nJ9uHw==}
 
-  '@shapediver/viewer.shared.global-access-objects@3.23.0':
-    resolution: {integrity: sha512-ackUfJzjUJzM9jIS75oDORBWyJNoTozypWOM4PZLg1TZBE5VGBzi6OW+d2W2CDbhFD27VZy7BvRcgJsj0V6wew==}
+  '@shapediver/viewer.shared.global-access-objects@3.23.1':
+    resolution: {integrity: sha512-UaS5pAmzIyCVthczKLKZOup9Tqt46XTjC+TwNVq591Et90Rue61IMN6hPa7XPV82y4dvn2hsg8VyhsXFSTGMaQ==}
 
-  '@shapediver/viewer.shared.math@3.23.0':
-    resolution: {integrity: sha512-2kMy29RaaiB+pKy8crHziIFJhZGvYuLGJbHe5cNBp1X67HQ+ysD9ry5NFrK0r0Q8FXlkS1AN05JJSa7SWBSsVQ==}
+  '@shapediver/viewer.shared.math@3.23.1':
+    resolution: {integrity: sha512-QtVAfDTML9DmdnGHFOXuBMnyfo1Ymn/Dg6llZlOgliZ/cFZga7ncq9MnHhYT4LRj364LXOQoT/m2Jqi2U8dSNA==}
 
-  '@shapediver/viewer.shared.node-tree@3.23.0':
-    resolution: {integrity: sha512-uuzwMrfbIeNmWFdd48QKSgx6hnhhapzGXZlnTl2iwQBVZp88oL0V2vq7CNGUk4oGvJEkROcCUWdlGbeaqMfLpA==}
+  '@shapediver/viewer.shared.node-tree@3.23.1':
+    resolution: {integrity: sha512-EzkafO84QuzzWDJURci7TmtouUnQPT+aXFrKjMf/biP2gI89L2PMB0z3NX4gVGVRxuVBBbm6ZaWqcDdvRrCGTQ==}
 
-  '@shapediver/viewer.shared.services@3.23.0':
-    resolution: {integrity: sha512-xucvdDHn0fbihw8bKFUjGmb5wJNGzQoFI1Q+MPkj9jPy5cZQoD30kXYM5GMfvq+2jaK8TRWXIzBiQlfTY7zfVw==}
+  '@shapediver/viewer.shared.services@3.23.1':
+    resolution: {integrity: sha512-lVawi6sJDxk/+l0jgleCrc46qGWrYdVa/OUjNdWr9I51sqhNWA1jCZylCUbdxKnX6iXObRsyezcIK8jVSwqAeQ==}
 
-  '@shapediver/viewer.shared.types@3.23.0':
-    resolution: {integrity: sha512-fOQGj9i6/Oj8Vx4QO8nPJC/wdmYTIWUlBNMfB7962+4/WLVSiSIP4R3pRr1AJZJiOXMOq/XrxuAYRwYToT4SLQ==}
+  '@shapediver/viewer.shared.types@3.23.1':
+    resolution: {integrity: sha512-bVXlnhh50kPDVBFrMVXR9Lei1KMnhmmWdyLY32pEMg66jepDA+k4ZCVFaBuPewVhDKyy500pBEx8YqXbpF+NJg==}
 
   '@shapediver/viewer.utils.mime-type@1.1.0':
     resolution: {integrity: sha512-KssQEsaUYiLkMCtbW/vd0CxjmP/8REAUejKL+fvjOrp1Z98MED31wYPeVbOXstFOtrCOdhMGM6mFIN2I4DMzfw==}
 
-  '@shapediver/viewer.viewport@3.23.0':
-    resolution: {integrity: sha512-Vouw32NhmaPnO/kDWOwIJcgf4SL5iF+D8rHoNpX7XbrIUn9mw0wOIf6kjeQeCb4dQfTB9NGjDsiidtTtqrkVBQ==}
+  '@shapediver/viewer.viewport@3.23.1':
+    resolution: {integrity: sha512-6p80ynkS2/Q19gj4FUvgwhEsTZtEyFilHZGzNp1jBLHzwgPM0oHYUzCZn/gzg6EWsv0GgIF5eqEA37FOiBIdLA==}
 
-  '@shapediver/viewer@3.23.0':
-    resolution: {integrity: sha512-KVjj0JdMfq/8kwD+jpHF/Thffy+olM8/W5CXUbKspCKq0sehpaRC2/cJOHEVmVvSUlZ+MK35HhnfPXQYZWJQTA==}
+  '@shapediver/viewer@3.23.1':
+    resolution: {integrity: sha512-Khi24Dhhl5I20EmsAbgVmxRNRMEfIKPcdZFFm0mopBinJ1cmuNF5WukNjbaQQ1yujD1nIXvaGyLREJ+jBX3BWQ==}
 
   '@shikijs/engine-oniguruma@3.23.0':
     resolution: {integrity: sha512-1nWINwKXxKKLqPibT5f4pAFLej9oZzQTsby8942OTlsJzOBZ0MWKiwzMsd+jhzu8YPCHAswGnnN1YtQfirL35g==}
@@ -2541,8 +2557,8 @@ packages:
   dom-helpers@5.2.1:
     resolution: {integrity: sha512-nRCa7CK3VTrM2NmGkIy4cbK7IZlgBE/PYMn55rrXefr5xXDP0LdtfPnblFDoVdcAfslJ7or6iqAUnx0CCGIWQA==}
 
-  dompurify@3.4.17:
-    resolution: {integrity: sha512-B/pSlYVHQ58kqISD/yDjuJ1yfzI34m1gF4lAod2bwSRhiN4K5Cl3H8Af7hqB2PmTL911tdEudnnXn5FnhRoz0w==}
+  dompurify@3.5.1:
+    resolution: {integrity: sha512-9fRTM0QJhaSDzR2y4Ym59AW3J3wvNIsQrFQmDilCsExEA/Daks2t5UXh75tE38PB7v8S2/3+JP1UT89Zo9YvEg==}
 
   dot-case@3.0.4:
     resolution: {integrity: sha512-Kv5nKlh6yRrdrGvxeJ2e5y2eRUpkUosIW4A2AS38zwSz27zu7ufDwQPi5Jhs3XAlGNetl3bmnGhQsMtkKJnj3w==}
@@ -2651,8 +2667,8 @@ packages:
     resolution: {integrity: sha512-CxN9N56HYfd2m/acc/NOFrZQsN9kU4eh+2kk6A707Kz1krH8tKmfrs5RnftB8WNX80T0NS7vSQsDOlg23diR2g==}
     engines: {node: '>= 0.4'}
 
-  es-toolkit@1.53.0:
-    resolution: {integrity: sha512-3+AYXp9fmJ/UhHBMYj2/U+RaUouMD90SzoItyDOB2Za7W6dB7fQApFGnZPl2MF6K8/Tv1koh1JyirSx/kju6Pw==}
+  es-toolkit@1.53.2:
+    resolution: {integrity: sha512-iUqZ+NlwH4jUgRmXZUxFBsV/9762TQEa1O4IXLFBmDEjVHScBytKuseX23I0+v9ShZ5MYxEx6WKNzm6IPnex8g==}
 
   esbuild@0.28.2:
     resolution: {integrity: sha512-HKVLS8dvII+xoKW9kmqxbRKrnWEXfJJr/FZhhJmiqIB0e053QNYFqOBouTMO/k5sID4MvCiUCvv8b9M4h32wIA==}
@@ -2900,6 +2916,7 @@ packages:
   glob@13.0.6:
     resolution: {integrity: sha512-Wjlyrolmm8uDpm/ogGyXZXb1Z+Ca2B8NbJwqBVg0axK9GbBeoS7yGV6vjXnYdGm6X53iehEuxxbyiKp8QmN4Vw==}
     engines: {node: 18 || 20 || >=22}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   globals@17.13.0:
     resolution: {integrity: sha512-RwMTC61u7hrG3ZJMkZQOK4JLJrKS8QtoTii63EmWvFXHqycY9FObBJQCbsLxSO8kjKhWE5kV1GC+Vb1g3RI0Zg==}
@@ -4236,8 +4253,8 @@ packages:
   rfdc@1.4.1:
     resolution: {integrity: sha512-q1b3N5QkRUWUl7iyylaaj3kOpIT0N2i9MqIEQXP73GVsN9cw3fdx8X63cEmWhJGi2PPCF23Ijp7ktmd39rawIA==}
 
-  rolldown@1.2.15:
-    resolution: {integrity: sha512-6odND+fel5zVw3I4Yc2e69gvguDnX0CAAGiNDZSq4ik5WUcaLrkD2GLuog0XcODbor31hZ5ayEMgVDno+KPV5g==}
+  rolldown@1.2.19:
+    resolution: {integrity: sha512-QIiV1J9d0pzN4jeeTH4sjPy0AZ6cAy2cG0ExeoE1+U8Rvj+hR3gYkokx0YbeUNGlZqiQJJ2utcETe0oKXwzsuA==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
 
@@ -4811,8 +4828,8 @@ packages:
     peerDependencies:
       vite: '>=3.0.0'
 
-  vite@8.3.5:
-    resolution: {integrity: sha512-z1YpjieJ9g0ebTmQpLBv/oq9E3F9EIlOe+7LahW8SrE3LTiG3udBRUXQOlYXP9b+IC2q2phHeVxj9xGlw34OEQ==}
+  vite@8.3.7:
+    resolution: {integrity: sha512-oxh0dMxrayBr33ScJvvBJ2HBQ2jc1TBrXKR2NyL/MJ9WPuX19mN2DXWUmywKdyw5RFVQBo8hmtb2FMC0LHrnng==}
     engines: {node: ^20.19.0 || >=22.12.0}
     hasBin: true
     peerDependencies:
@@ -5276,12 +5293,28 @@ snapshots:
       tslib: 2.8.1
     optional: true
 
+  '@emnapi/core@2.0.0-beta.2':
+    dependencies:
+      '@emnapi/wasi-threads': 2.2.0
+      tslib: 2.8.1
+    optional: true
+
   '@emnapi/runtime@1.10.0':
     dependencies:
       tslib: 2.8.1
     optional: true
 
+  '@emnapi/runtime@2.0.0-beta.2':
+    dependencies:
+      tslib: 2.8.1
+    optional: true
+
   '@emnapi/wasi-threads@1.2.1':
+    dependencies:
+      tslib: 2.8.1
+    optional: true
+
+  '@emnapi/wasi-threads@2.2.0':
     dependencies:
       tslib: 2.8.1
     optional: true
@@ -5817,6 +5850,13 @@ snapshots:
       '@tybys/wasm-util': 0.10.4
     optional: true
 
+  '@napi-rs/wasm-runtime@1.2.6(@emnapi/core@2.0.0-beta.2)(@emnapi/runtime@2.0.0-beta.2)':
+    dependencies:
+      '@emnapi/core': 2.0.0-beta.2
+      '@emnapi/runtime': 2.0.0-beta.2
+      '@tybys/wasm-util': 0.10.4
+    optional: true
+
   '@oclif/core@4.11.6':
     dependencies:
       ansi-escapes: 4.3.2
@@ -5897,7 +5937,7 @@ snapshots:
 
   '@oxc-project/types@0.152.0': {}
 
-  '@oxc-project/types@0.155.0': {}
+  '@oxc-project/types@0.156.0': {}
 
   '@parcel/watcher-android-arm64@2.6.0':
     optional: true
@@ -5978,49 +6018,56 @@ snapshots:
       react: 19.3.1
       react-redux: 9.3.0(@types/react@19.3.0)(react@19.3.1)(redux@5.0.1)
 
-  '@rolldown/binding-android-arm-eabi@1.2.15':
+  '@rolldown/binding-android-arm-eabi@1.2.19':
     optional: true
 
-  '@rolldown/binding-android-arm64@1.2.15':
+  '@rolldown/binding-android-arm64@1.2.19':
     optional: true
 
-  '@rolldown/binding-darwin-arm64@1.2.15':
+  '@rolldown/binding-darwin-arm64@1.2.19':
     optional: true
 
-  '@rolldown/binding-darwin-x64@1.2.15':
+  '@rolldown/binding-darwin-x64@1.2.19':
     optional: true
 
-  '@rolldown/binding-freebsd-x64@1.2.15':
+  '@rolldown/binding-freebsd-x64@1.2.19':
     optional: true
 
-  '@rolldown/binding-linux-arm-gnueabihf@1.2.15':
+  '@rolldown/binding-linux-arm-gnueabihf@1.2.19':
     optional: true
 
-  '@rolldown/binding-linux-arm64-gnu@1.2.15':
+  '@rolldown/binding-linux-arm64-gnu@1.2.19':
     optional: true
 
-  '@rolldown/binding-linux-arm64-musl@1.2.15':
+  '@rolldown/binding-linux-arm64-musl@1.2.19':
     optional: true
 
-  '@rolldown/binding-linux-ppc64-gnu@1.2.15':
+  '@rolldown/binding-linux-ppc64-gnu@1.2.19':
     optional: true
 
-  '@rolldown/binding-linux-s390x-gnu@1.2.15':
+  '@rolldown/binding-linux-s390x-gnu@1.2.19':
     optional: true
 
-  '@rolldown/binding-linux-x64-gnu@1.2.15':
+  '@rolldown/binding-linux-x64-gnu@1.2.19':
     optional: true
 
-  '@rolldown/binding-linux-x64-musl@1.2.15':
+  '@rolldown/binding-linux-x64-musl@1.2.19':
     optional: true
 
-  '@rolldown/binding-openharmony-arm64@1.2.15':
+  '@rolldown/binding-openharmony-arm64@1.2.19':
     optional: true
 
-  '@rolldown/binding-win32-arm64-msvc@1.2.15':
+  '@rolldown/binding-wasm32-wasi@1.2.19':
+    dependencies:
+      '@emnapi/core': 2.0.0-beta.2
+      '@emnapi/runtime': 2.0.0-beta.2
+      '@napi-rs/wasm-runtime': 1.2.6(@emnapi/core@2.0.0-beta.2)(@emnapi/runtime@2.0.0-beta.2)
     optional: true
 
-  '@rolldown/binding-win32-x64-msvc@1.2.15':
+  '@rolldown/binding-win32-arm64-msvc@1.2.19':
+    optional: true
+
+  '@rolldown/binding-win32-x64-msvc@1.2.19':
     optional: true
 
   '@rolldown/pluginutils@1.0.1': {}
@@ -6181,254 +6228,254 @@ snapshots:
       - bufferutil
       - utf-8-validate
 
-  '@shapediver/viewer.api.general@3.23.0':
+  '@shapediver/viewer.api.general@3.23.1':
     dependencies:
-      '@shapediver/viewer.data-engine.geometry-engine': 3.23.0
-      '@shapediver/viewer.shared.build-data': 3.23.0
-      '@shapediver/viewer.shared.node-tree': 3.23.0
-      '@shapediver/viewer.shared.services': 3.23.0
+      '@shapediver/viewer.data-engine.geometry-engine': 3.23.1
+      '@shapediver/viewer.shared.build-data': 3.23.1
+      '@shapediver/viewer.shared.node-tree': 3.23.1
+      '@shapediver/viewer.shared.services': 3.23.1
       gl-matrix: 3.4.4
 
-  '@shapediver/viewer.creation-control-center.session@3.23.0':
+  '@shapediver/viewer.creation-control-center.session@3.23.1':
     dependencies:
       '@shapediver/sdk.geometry-api-sdk-v2': 4.2.2
-      '@shapediver/viewer.session-engine.session-engine': 3.23.0
+      '@shapediver/viewer.session-engine.session-engine': 3.23.1
       '@shapediver/viewer.settings': 1.3.3
-      '@shapediver/viewer.shared.build-data': 3.23.0
-      '@shapediver/viewer.shared.services': 3.23.0
-      '@shapediver/viewer.shared.types': 3.23.0
+      '@shapediver/viewer.shared.build-data': 3.23.1
+      '@shapediver/viewer.shared.services': 3.23.1
+      '@shapediver/viewer.shared.types': 3.23.1
 
-  '@shapediver/viewer.creation-control-center.viewport@3.23.0':
+  '@shapediver/viewer.creation-control-center.viewport@3.23.1':
     dependencies:
-      '@shapediver/viewer.rendering-engine.rendering-engine': 3.23.0
-      '@shapediver/viewer.rendering-engine.rendering-engine-threejs': 3.23.0
+      '@shapediver/viewer.rendering-engine.rendering-engine': 3.23.1
+      '@shapediver/viewer.rendering-engine.rendering-engine-threejs': 3.23.1
       '@shapediver/viewer.settings': 1.3.3
-      '@shapediver/viewer.shared.math': 3.23.0
-      '@shapediver/viewer.shared.node-tree': 3.23.0
-      '@shapediver/viewer.shared.services': 3.23.0
-      '@shapediver/viewer.shared.types': 3.23.0
+      '@shapediver/viewer.shared.math': 3.23.1
+      '@shapediver/viewer.shared.node-tree': 3.23.1
+      '@shapediver/viewer.shared.services': 3.23.1
+      '@shapediver/viewer.shared.types': 3.23.1
 
-  '@shapediver/viewer.data-engine.data-engine@3.23.0':
+  '@shapediver/viewer.data-engine.data-engine@3.23.1':
     dependencies:
       '@shapediver/sdk.geometry-api-sdk-v2': 4.2.2
-      '@shapediver/viewer.data-engine.geometry-engine': 3.23.0
-      '@shapediver/viewer.data-engine.html-element-anchor-engine': 3.23.0
-      '@shapediver/viewer.data-engine.material-database-engine': 3.23.0
-      '@shapediver/viewer.data-engine.material-engine': 3.23.0
-      '@shapediver/viewer.data-engine.sdtf-engine': 3.23.0
-      '@shapediver/viewer.data-engine.tag3d-engine': 3.23.0
-      '@shapediver/viewer.shared.global-access-objects': 3.23.0
-      '@shapediver/viewer.shared.node-tree': 3.23.0
-      '@shapediver/viewer.shared.services': 3.23.0
-      '@shapediver/viewer.shared.types': 3.23.0
+      '@shapediver/viewer.data-engine.geometry-engine': 3.23.1
+      '@shapediver/viewer.data-engine.html-element-anchor-engine': 3.23.1
+      '@shapediver/viewer.data-engine.material-database-engine': 3.23.1
+      '@shapediver/viewer.data-engine.material-engine': 3.23.1
+      '@shapediver/viewer.data-engine.sdtf-engine': 3.23.1
+      '@shapediver/viewer.data-engine.tag3d-engine': 3.23.1
+      '@shapediver/viewer.shared.global-access-objects': 3.23.1
+      '@shapediver/viewer.shared.node-tree': 3.23.1
+      '@shapediver/viewer.shared.services': 3.23.1
+      '@shapediver/viewer.shared.types': 3.23.1
       gl-matrix: 3.4.4
 
-  '@shapediver/viewer.data-engine.geometry-engine@3.23.0':
+  '@shapediver/viewer.data-engine.geometry-engine@3.23.1':
     dependencies:
       '@shapediver/sdk.geometry-api-sdk-v2': 4.2.2
-      '@shapediver/viewer.data-engine.material-engine': 3.23.0
-      '@shapediver/viewer.rendering-engine.camera-engine': 3.23.0
-      '@shapediver/viewer.rendering-engine.light-engine': 3.23.0
-      '@shapediver/viewer.shared.build-data': 3.23.0
-      '@shapediver/viewer.shared.node-tree': 3.23.0
-      '@shapediver/viewer.shared.services': 3.23.0
-      '@shapediver/viewer.shared.types': 3.23.0
+      '@shapediver/viewer.data-engine.material-engine': 3.23.1
+      '@shapediver/viewer.rendering-engine.camera-engine': 3.23.1
+      '@shapediver/viewer.rendering-engine.light-engine': 3.23.1
+      '@shapediver/viewer.shared.build-data': 3.23.1
+      '@shapediver/viewer.shared.node-tree': 3.23.1
+      '@shapediver/viewer.shared.services': 3.23.1
+      '@shapediver/viewer.shared.types': 3.23.1
       gl-matrix: 3.4.4
 
-  '@shapediver/viewer.data-engine.gltf-converter@3.23.0':
+  '@shapediver/viewer.data-engine.gltf-converter@3.23.1':
     dependencies:
-      '@shapediver/viewer.shared.build-data': 3.23.0
-      '@shapediver/viewer.shared.global-access-objects': 3.23.0
-      '@shapediver/viewer.shared.node-tree': 3.23.0
-      '@shapediver/viewer.shared.services': 3.23.0
-      '@shapediver/viewer.shared.types': 3.23.0
+      '@shapediver/viewer.shared.build-data': 3.23.1
+      '@shapediver/viewer.shared.global-access-objects': 3.23.1
+      '@shapediver/viewer.shared.node-tree': 3.23.1
+      '@shapediver/viewer.shared.services': 3.23.1
+      '@shapediver/viewer.shared.types': 3.23.1
       gl-matrix: 3.4.4
 
-  '@shapediver/viewer.data-engine.html-element-anchor-engine@3.23.0':
-    dependencies:
-      '@shapediver/sdk.geometry-api-sdk-v2': 4.2.2
-      '@shapediver/viewer.shared.math': 3.23.0
-      '@shapediver/viewer.shared.node-tree': 3.23.0
-      '@shapediver/viewer.shared.services': 3.23.0
-      '@shapediver/viewer.shared.types': 3.23.0
-      gl-matrix: 3.4.4
-
-  '@shapediver/viewer.data-engine.material-database-engine@3.23.0':
+  '@shapediver/viewer.data-engine.html-element-anchor-engine@3.23.1':
     dependencies:
       '@shapediver/sdk.geometry-api-sdk-v2': 4.2.2
-      '@shapediver/viewer.data-engine.material-engine': 3.23.0
-      '@shapediver/viewer.shared.global-access-objects': 3.23.0
-      '@shapediver/viewer.shared.node-tree': 3.23.0
-      '@shapediver/viewer.shared.services': 3.23.0
-      '@shapediver/viewer.shared.types': 3.23.0
+      '@shapediver/viewer.shared.math': 3.23.1
+      '@shapediver/viewer.shared.node-tree': 3.23.1
+      '@shapediver/viewer.shared.services': 3.23.1
+      '@shapediver/viewer.shared.types': 3.23.1
       gl-matrix: 3.4.4
 
-  '@shapediver/viewer.data-engine.material-engine@3.23.0':
+  '@shapediver/viewer.data-engine.material-database-engine@3.23.1':
     dependencies:
       '@shapediver/sdk.geometry-api-sdk-v2': 4.2.2
-      '@shapediver/viewer.shared.node-tree': 3.23.0
-      '@shapediver/viewer.shared.services': 3.23.0
-      '@shapediver/viewer.shared.types': 3.23.0
+      '@shapediver/viewer.data-engine.material-engine': 3.23.1
+      '@shapediver/viewer.shared.global-access-objects': 3.23.1
+      '@shapediver/viewer.shared.node-tree': 3.23.1
+      '@shapediver/viewer.shared.services': 3.23.1
+      '@shapediver/viewer.shared.types': 3.23.1
       gl-matrix: 3.4.4
 
-  '@shapediver/viewer.data-engine.sdtf-engine@3.23.0':
+  '@shapediver/viewer.data-engine.material-engine@3.23.1':
+    dependencies:
+      '@shapediver/sdk.geometry-api-sdk-v2': 4.2.2
+      '@shapediver/viewer.shared.node-tree': 3.23.1
+      '@shapediver/viewer.shared.services': 3.23.1
+      '@shapediver/viewer.shared.types': 3.23.1
+      gl-matrix: 3.4.4
+
+  '@shapediver/viewer.data-engine.sdtf-engine@3.23.1':
     dependencies:
       '@shapediver/sdk.geometry-api-sdk-v2': 4.2.2
       '@shapediver/sdk.sdtf-primitives': 1.7.4
       '@shapediver/sdk.sdtf-v1': 1.9.0
-      '@shapediver/viewer.shared.build-data': 3.23.0
-      '@shapediver/viewer.shared.node-tree': 3.23.0
-      '@shapediver/viewer.shared.services': 3.23.0
-      '@shapediver/viewer.shared.types': 3.23.0
+      '@shapediver/viewer.shared.build-data': 3.23.1
+      '@shapediver/viewer.shared.node-tree': 3.23.1
+      '@shapediver/viewer.shared.services': 3.23.1
+      '@shapediver/viewer.shared.types': 3.23.1
       gl-matrix: 3.4.4
 
-  '@shapediver/viewer.data-engine.tag3d-engine@3.23.0':
+  '@shapediver/viewer.data-engine.tag3d-engine@3.23.1':
     dependencies:
       '@shapediver/sdk.geometry-api-sdk-v2': 4.2.2
-      '@shapediver/viewer.data-engine.geometry-engine': 3.23.0
-      '@shapediver/viewer.shared.global-access-objects': 3.23.0
-      '@shapediver/viewer.shared.node-tree': 3.23.0
-      '@shapediver/viewer.shared.services': 3.23.0
-      '@shapediver/viewer.shared.types': 3.23.0
+      '@shapediver/viewer.data-engine.geometry-engine': 3.23.1
+      '@shapediver/viewer.shared.global-access-objects': 3.23.1
+      '@shapediver/viewer.shared.node-tree': 3.23.1
+      '@shapediver/viewer.shared.services': 3.23.1
+      '@shapediver/viewer.shared.types': 3.23.1
       gl-matrix: 3.4.4
 
-  '@shapediver/viewer.features.attribute-visualization@3.23.0':
+  '@shapediver/viewer.features.attribute-visualization@3.23.1':
     dependencies:
-      '@shapediver/viewer': 3.23.0
-      '@shapediver/viewer.shared.node-tree': 3.23.0
-      '@shapediver/viewer.shared.services': 3.23.0
-      '@shapediver/viewer.shared.types': 3.23.0
+      '@shapediver/viewer': 3.23.1
+      '@shapediver/viewer.shared.node-tree': 3.23.1
+      '@shapediver/viewer.shared.services': 3.23.1
+      '@shapediver/viewer.shared.types': 3.23.1
       detect-it: 4.0.1
       gl-matrix: 3.4.4
 
-  '@shapediver/viewer.features.drawing-tools@3.23.0':
+  '@shapediver/viewer.features.drawing-tools@3.23.1':
     dependencies:
-      '@shapediver/viewer': 3.23.0
-      '@shapediver/viewer.features.interaction': 3.23.0
-      '@shapediver/viewer.rendering-engine.intersection-engine': 3.23.0
-      '@shapediver/viewer.rendering-engine.intersection-restriction-engine': 3.23.0
-      '@shapediver/viewer.rendering-engine.rendering-engine-threejs': 3.23.0
-      '@shapediver/viewer.shared.math': 3.23.0
-      '@shapediver/viewer.shared.node-tree': 3.23.0
-      '@shapediver/viewer.shared.services': 3.23.0
-      '@shapediver/viewer.shared.types': 3.23.0
+      '@shapediver/viewer': 3.23.1
+      '@shapediver/viewer.features.interaction': 3.23.1
+      '@shapediver/viewer.rendering-engine.intersection-engine': 3.23.1
+      '@shapediver/viewer.rendering-engine.intersection-restriction-engine': 3.23.1
+      '@shapediver/viewer.rendering-engine.rendering-engine-threejs': 3.23.1
+      '@shapediver/viewer.shared.math': 3.23.1
+      '@shapediver/viewer.shared.node-tree': 3.23.1
+      '@shapediver/viewer.shared.services': 3.23.1
+      '@shapediver/viewer.shared.types': 3.23.1
       '@types/three': 0.184.1
       gl-matrix: 3.4.4
       three: 0.184.0
 
-  '@shapediver/viewer.features.interaction@3.23.0':
+  '@shapediver/viewer.features.interaction@3.23.1':
     dependencies:
-      '@shapediver/viewer': 3.23.0
-      '@shapediver/viewer.rendering-engine.intersection-engine': 3.23.0
-      '@shapediver/viewer.rendering-engine.intersection-restriction-engine': 3.23.0
-      '@shapediver/viewer.rendering-engine.rendering-engine': 3.23.0
-      '@shapediver/viewer.shared.math': 3.23.0
-      '@shapediver/viewer.shared.node-tree': 3.23.0
-      '@shapediver/viewer.shared.services': 3.23.0
-      '@shapediver/viewer.shared.types': 3.23.0
+      '@shapediver/viewer': 3.23.1
+      '@shapediver/viewer.rendering-engine.intersection-engine': 3.23.1
+      '@shapediver/viewer.rendering-engine.intersection-restriction-engine': 3.23.1
+      '@shapediver/viewer.rendering-engine.rendering-engine': 3.23.1
+      '@shapediver/viewer.shared.math': 3.23.1
+      '@shapediver/viewer.shared.node-tree': 3.23.1
+      '@shapediver/viewer.shared.services': 3.23.1
+      '@shapediver/viewer.shared.types': 3.23.1
       '@types/three': 0.184.1
       detect-it: 4.0.1
       gl-matrix: 3.4.4
       three: 0.184.0
 
-  '@shapediver/viewer.features.transformation-tools@3.23.0':
+  '@shapediver/viewer.features.transformation-tools@3.23.1':
     dependencies:
-      '@shapediver/viewer': 3.23.0
-      '@shapediver/viewer.features.drawing-tools': 3.23.0
-      '@shapediver/viewer.features.interaction': 3.23.0
-      '@shapediver/viewer.rendering-engine.intersection-restriction-engine': 3.23.0
-      '@shapediver/viewer.shared.math': 3.23.0
-      '@shapediver/viewer.shared.node-tree': 3.23.0
-      '@shapediver/viewer.shared.services': 3.23.0
-      '@shapediver/viewer.shared.types': 3.23.0
+      '@shapediver/viewer': 3.23.1
+      '@shapediver/viewer.features.drawing-tools': 3.23.1
+      '@shapediver/viewer.features.interaction': 3.23.1
+      '@shapediver/viewer.rendering-engine.intersection-restriction-engine': 3.23.1
+      '@shapediver/viewer.shared.math': 3.23.1
+      '@shapediver/viewer.shared.node-tree': 3.23.1
+      '@shapediver/viewer.shared.services': 3.23.1
+      '@shapediver/viewer.shared.types': 3.23.1
       '@types/three': 0.184.1
       gl-matrix: 3.4.4
       three: 0.184.0
 
-  '@shapediver/viewer.rendering-engine.animation-engine@3.23.0':
+  '@shapediver/viewer.rendering-engine.animation-engine@3.23.1':
     dependencies:
-      '@shapediver/viewer.rendering-engine.rendering-engine': 3.23.0
-      '@shapediver/viewer.shared.node-tree': 3.23.0
-      '@shapediver/viewer.shared.services': 3.23.0
-      '@shapediver/viewer.shared.types': 3.23.0
+      '@shapediver/viewer.rendering-engine.rendering-engine': 3.23.1
+      '@shapediver/viewer.shared.node-tree': 3.23.1
+      '@shapediver/viewer.shared.services': 3.23.1
+      '@shapediver/viewer.shared.types': 3.23.1
       '@tweenjs/tween.js': 25.0.0
       gl-matrix: 3.4.4
 
-  '@shapediver/viewer.rendering-engine.animation-frame-engine@3.23.0':
+  '@shapediver/viewer.rendering-engine.animation-frame-engine@3.23.1':
     dependencies:
-      '@shapediver/viewer.rendering-engine.animation-engine': 3.23.0
-      '@shapediver/viewer.shared.services': 3.23.0
+      '@shapediver/viewer.rendering-engine.animation-engine': 3.23.1
+      '@shapediver/viewer.shared.services': 3.23.1
       '@tweenjs/tween.js': 25.0.0
       gl-matrix: 3.4.4
 
-  '@shapediver/viewer.rendering-engine.camera-engine@3.23.0':
+  '@shapediver/viewer.rendering-engine.camera-engine@3.23.1':
     dependencies:
-      '@shapediver/viewer.rendering-engine.rendering-engine': 3.23.0
+      '@shapediver/viewer.rendering-engine.rendering-engine': 3.23.1
       '@shapediver/viewer.settings': 1.3.3
-      '@shapediver/viewer.shared.math': 3.23.0
-      '@shapediver/viewer.shared.node-tree': 3.23.0
-      '@shapediver/viewer.shared.services': 3.23.0
-      '@shapediver/viewer.shared.types': 3.23.0
+      '@shapediver/viewer.shared.math': 3.23.1
+      '@shapediver/viewer.shared.node-tree': 3.23.1
+      '@shapediver/viewer.shared.services': 3.23.1
+      '@shapediver/viewer.shared.types': 3.23.1
       '@tweenjs/tween.js': 25.0.0
       detect-it: 4.0.1
       gl-matrix: 3.4.4
 
-  '@shapediver/viewer.rendering-engine.canvas-engine@3.23.0':
+  '@shapediver/viewer.rendering-engine.canvas-engine@3.23.1':
     dependencies:
-      '@shapediver/viewer.rendering-engine.rendering-engine': 3.23.0
-      '@shapediver/viewer.shared.services': 3.23.0
+      '@shapediver/viewer.rendering-engine.rendering-engine': 3.23.1
+      '@shapediver/viewer.shared.services': 3.23.1
       gl-matrix: 3.4.4
 
-  '@shapediver/viewer.rendering-engine.intersection-engine@3.23.0':
+  '@shapediver/viewer.rendering-engine.intersection-engine@3.23.1':
     dependencies:
-      '@shapediver/viewer.rendering-engine.rendering-engine': 3.23.0
-      '@shapediver/viewer.shared.math': 3.23.0
-      '@shapediver/viewer.shared.node-tree': 3.23.0
-      '@shapediver/viewer.shared.services': 3.23.0
-      '@shapediver/viewer.shared.types': 3.23.0
+      '@shapediver/viewer.rendering-engine.rendering-engine': 3.23.1
+      '@shapediver/viewer.shared.math': 3.23.1
+      '@shapediver/viewer.shared.node-tree': 3.23.1
+      '@shapediver/viewer.shared.services': 3.23.1
+      '@shapediver/viewer.shared.types': 3.23.1
       '@types/three': 0.184.1
       detect-it: 4.0.1
       gl-matrix: 3.4.4
       three: 0.184.0
 
-  '@shapediver/viewer.rendering-engine.intersection-restriction-engine@3.23.0':
+  '@shapediver/viewer.rendering-engine.intersection-restriction-engine@3.23.1':
     dependencies:
-      '@shapediver/viewer': 3.23.0
-      '@shapediver/viewer.rendering-engine.intersection-engine': 3.23.0
-      '@shapediver/viewer.rendering-engine.rendering-engine-threejs': 3.23.0
-      '@shapediver/viewer.shared.math': 3.23.0
-      '@shapediver/viewer.shared.node-tree': 3.23.0
-      '@shapediver/viewer.shared.services': 3.23.0
-      '@shapediver/viewer.shared.types': 3.23.0
+      '@shapediver/viewer': 3.23.1
+      '@shapediver/viewer.rendering-engine.intersection-engine': 3.23.1
+      '@shapediver/viewer.rendering-engine.rendering-engine-threejs': 3.23.1
+      '@shapediver/viewer.shared.math': 3.23.1
+      '@shapediver/viewer.shared.node-tree': 3.23.1
+      '@shapediver/viewer.shared.services': 3.23.1
+      '@shapediver/viewer.shared.types': 3.23.1
       '@types/three': 0.184.1
       gl-matrix: 3.4.4
       three: 0.184.0
 
-  '@shapediver/viewer.rendering-engine.light-engine@3.23.0':
+  '@shapediver/viewer.rendering-engine.light-engine@3.23.1':
     dependencies:
-      '@shapediver/viewer.rendering-engine.rendering-engine': 3.23.0
+      '@shapediver/viewer.rendering-engine.rendering-engine': 3.23.1
       '@shapediver/viewer.settings': 1.3.3
-      '@shapediver/viewer.shared.node-tree': 3.23.0
-      '@shapediver/viewer.shared.services': 3.23.0
-      '@shapediver/viewer.shared.types': 3.23.0
+      '@shapediver/viewer.shared.node-tree': 3.23.1
+      '@shapediver/viewer.shared.services': 3.23.1
+      '@shapediver/viewer.shared.types': 3.23.1
       gl-matrix: 3.4.4
 
-  '@shapediver/viewer.rendering-engine.rendering-engine-threejs@3.23.0':
+  '@shapediver/viewer.rendering-engine.rendering-engine-threejs@3.23.1':
     dependencies:
-      '@shapediver/viewer.data-engine.gltf-converter': 3.23.0
-      '@shapediver/viewer.data-engine.tag3d-engine': 3.23.0
-      '@shapediver/viewer.rendering-engine.animation-engine': 3.23.0
-      '@shapediver/viewer.rendering-engine.animation-frame-engine': 3.23.0
-      '@shapediver/viewer.rendering-engine.camera-engine': 3.23.0
-      '@shapediver/viewer.rendering-engine.canvas-engine': 3.23.0
-      '@shapediver/viewer.rendering-engine.intersection-engine': 3.23.0
-      '@shapediver/viewer.rendering-engine.light-engine': 3.23.0
-      '@shapediver/viewer.rendering-engine.rendering-engine': 3.23.0
-      '@shapediver/viewer.shared.global-access-objects': 3.23.0
-      '@shapediver/viewer.shared.math': 3.23.0
-      '@shapediver/viewer.shared.node-tree': 3.23.0
-      '@shapediver/viewer.shared.services': 3.23.0
-      '@shapediver/viewer.shared.types': 3.23.0
+      '@shapediver/viewer.data-engine.gltf-converter': 3.23.1
+      '@shapediver/viewer.data-engine.tag3d-engine': 3.23.1
+      '@shapediver/viewer.rendering-engine.animation-engine': 3.23.1
+      '@shapediver/viewer.rendering-engine.animation-frame-engine': 3.23.1
+      '@shapediver/viewer.rendering-engine.camera-engine': 3.23.1
+      '@shapediver/viewer.rendering-engine.canvas-engine': 3.23.1
+      '@shapediver/viewer.rendering-engine.intersection-engine': 3.23.1
+      '@shapediver/viewer.rendering-engine.light-engine': 3.23.1
+      '@shapediver/viewer.rendering-engine.rendering-engine': 3.23.1
+      '@shapediver/viewer.shared.global-access-objects': 3.23.1
+      '@shapediver/viewer.shared.math': 3.23.1
+      '@shapediver/viewer.shared.node-tree': 3.23.1
+      '@shapediver/viewer.shared.services': 3.23.1
+      '@shapediver/viewer.shared.types': 3.23.1
       '@tweenjs/tween.js': 25.0.0
       '@types/stats.js': 0.17.4
       '@types/three': 0.184.1
@@ -6437,80 +6484,80 @@ snapshots:
       stats.js: 0.17.0
       three: 0.184.0
 
-  '@shapediver/viewer.rendering-engine.rendering-engine@3.23.0':
+  '@shapediver/viewer.rendering-engine.rendering-engine@3.23.1':
     dependencies:
-      '@shapediver/viewer.shared.math': 3.23.0
-      '@shapediver/viewer.shared.node-tree': 3.23.0
-      '@shapediver/viewer.shared.services': 3.23.0
-      '@shapediver/viewer.shared.types': 3.23.0
+      '@shapediver/viewer.shared.math': 3.23.1
+      '@shapediver/viewer.shared.node-tree': 3.23.1
+      '@shapediver/viewer.shared.services': 3.23.1
+      '@shapediver/viewer.shared.types': 3.23.1
       gl-matrix: 3.4.4
 
-  '@shapediver/viewer.session-engine.session-engine@3.23.0':
+  '@shapediver/viewer.session-engine.session-engine@3.23.1':
     dependencies:
       '@shapediver/sdk.geometry-api-sdk-v2': 4.2.2
       '@shapediver/viewer.settings': 1.3.3
-      '@shapediver/viewer.shared.build-data': 3.23.0
-      '@shapediver/viewer.shared.global-access-objects': 3.23.0
-      '@shapediver/viewer.shared.node-tree': 3.23.0
-      '@shapediver/viewer.shared.services': 3.23.0
-      '@shapediver/viewer.shared.types': 3.23.0
+      '@shapediver/viewer.shared.build-data': 3.23.1
+      '@shapediver/viewer.shared.global-access-objects': 3.23.1
+      '@shapediver/viewer.shared.node-tree': 3.23.1
+      '@shapediver/viewer.shared.services': 3.23.1
+      '@shapediver/viewer.shared.types': 3.23.1
       '@shapediver/viewer.utils.mime-type': 1.1.0
       gl-matrix: 3.4.4
 
-  '@shapediver/viewer.session@3.23.0':
+  '@shapediver/viewer.session@3.23.1':
     dependencies:
       '@shapediver/sdk.geometry-api-sdk-v2': 4.2.2
-      '@shapediver/viewer.api.general': 3.23.0
-      '@shapediver/viewer.creation-control-center.session': 3.23.0
-      '@shapediver/viewer.data-engine.gltf-converter': 3.23.0
-      '@shapediver/viewer.session-engine.session-engine': 3.23.0
-      '@shapediver/viewer.shared.math': 3.23.0
-      '@shapediver/viewer.shared.node-tree': 3.23.0
-      '@shapediver/viewer.shared.services': 3.23.0
-      '@shapediver/viewer.shared.types': 3.23.0
+      '@shapediver/viewer.api.general': 3.23.1
+      '@shapediver/viewer.creation-control-center.session': 3.23.1
+      '@shapediver/viewer.data-engine.gltf-converter': 3.23.1
+      '@shapediver/viewer.session-engine.session-engine': 3.23.1
+      '@shapediver/viewer.shared.math': 3.23.1
+      '@shapediver/viewer.shared.node-tree': 3.23.1
+      '@shapediver/viewer.shared.services': 3.23.1
+      '@shapediver/viewer.shared.types': 3.23.1
 
   '@shapediver/viewer.settings@1.3.3':
     dependencies:
       uuid: 14.0.0
       zod: 4.6.7
 
-  '@shapediver/viewer.shared.build-data@3.23.0': {}
+  '@shapediver/viewer.shared.build-data@3.23.1': {}
 
-  '@shapediver/viewer.shared.global-access-objects@3.23.0':
+  '@shapediver/viewer.shared.global-access-objects@3.23.1':
     dependencies:
       '@shapediver/sdk.geometry-api-sdk-v2': 4.2.2
-      '@shapediver/viewer.shared.node-tree': 3.23.0
+      '@shapediver/viewer.shared.node-tree': 3.23.1
 
-  '@shapediver/viewer.shared.math@3.23.0':
+  '@shapediver/viewer.shared.math@3.23.1':
     dependencies:
-      '@shapediver/viewer.shared.services': 3.23.0
-      '@shapediver/viewer.shared.types': 3.23.0
+      '@shapediver/viewer.shared.services': 3.23.1
+      '@shapediver/viewer.shared.types': 3.23.1
       gl-matrix: 3.4.4
 
-  '@shapediver/viewer.shared.node-tree@3.23.0':
+  '@shapediver/viewer.shared.node-tree@3.23.1':
     dependencies:
       '@shapediver/sdk.geometry-api-sdk-v2': 4.2.2
       '@shapediver/sdk.sdtf-primitives': 1.7.4
       '@shapediver/sdk.sdtf-v1': 1.9.0
-      '@shapediver/viewer.shared.math': 3.23.0
-      '@shapediver/viewer.shared.services': 3.23.0
-      '@shapediver/viewer.shared.types': 3.23.0
+      '@shapediver/viewer.shared.math': 3.23.1
+      '@shapediver/viewer.shared.services': 3.23.1
+      '@shapediver/viewer.shared.types': 3.23.1
       gl-matrix: 3.4.4
 
-  '@shapediver/viewer.shared.services@3.23.0':
+  '@shapediver/viewer.shared.services@3.23.1':
     dependencies:
       '@ctrl/tinycolor': 4.2.0
       '@shapediver/sdk.geometry-api-sdk-v2': 4.2.2
       '@shapediver/viewer.settings': 1.3.3
-      '@shapediver/viewer.shared.build-data': 3.23.0
-      '@shapediver/viewer.shared.types': 3.23.0
+      '@shapediver/viewer.shared.build-data': 3.23.1
+      '@shapediver/viewer.shared.types': 3.23.1
       '@types/ua-parser-js': 0.7.39
-      dompurify: 3.4.17
+      dompurify: 3.5.1
       gl-matrix: 3.4.4
       ua-parser-js: 1.0.39
       uuid: 14.0.0
 
-  '@shapediver/viewer.shared.types@3.23.0':
+  '@shapediver/viewer.shared.types@3.23.1':
     dependencies:
       '@shapediver/sdk.geometry-api-sdk-v2': 4.2.2
       '@shapediver/sdk.sdtf-primitives': 1.7.4
@@ -6520,52 +6567,52 @@ snapshots:
 
   '@shapediver/viewer.utils.mime-type@1.1.0': {}
 
-  '@shapediver/viewer.viewport@3.23.0':
+  '@shapediver/viewer.viewport@3.23.1':
     dependencies:
       '@shapediver/sdk.geometry-api-sdk-v2': 4.2.2
-      '@shapediver/viewer.api.general': 3.23.0
-      '@shapediver/viewer.creation-control-center.viewport': 3.23.0
-      '@shapediver/viewer.data-engine.data-engine': 3.23.0
-      '@shapediver/viewer.data-engine.geometry-engine': 3.23.0
-      '@shapediver/viewer.data-engine.gltf-converter': 3.23.0
-      '@shapediver/viewer.data-engine.material-engine': 3.23.0
-      '@shapediver/viewer.rendering-engine.animation-engine': 3.23.0
-      '@shapediver/viewer.rendering-engine.camera-engine': 3.23.0
-      '@shapediver/viewer.rendering-engine.light-engine': 3.23.0
-      '@shapediver/viewer.rendering-engine.rendering-engine': 3.23.0
-      '@shapediver/viewer.rendering-engine.rendering-engine-threejs': 3.23.0
+      '@shapediver/viewer.api.general': 3.23.1
+      '@shapediver/viewer.creation-control-center.viewport': 3.23.1
+      '@shapediver/viewer.data-engine.data-engine': 3.23.1
+      '@shapediver/viewer.data-engine.geometry-engine': 3.23.1
+      '@shapediver/viewer.data-engine.gltf-converter': 3.23.1
+      '@shapediver/viewer.data-engine.material-engine': 3.23.1
+      '@shapediver/viewer.rendering-engine.animation-engine': 3.23.1
+      '@shapediver/viewer.rendering-engine.camera-engine': 3.23.1
+      '@shapediver/viewer.rendering-engine.light-engine': 3.23.1
+      '@shapediver/viewer.rendering-engine.rendering-engine': 3.23.1
+      '@shapediver/viewer.rendering-engine.rendering-engine-threejs': 3.23.1
       '@shapediver/viewer.settings': 1.3.3
-      '@shapediver/viewer.shared.build-data': 3.23.0
-      '@shapediver/viewer.shared.math': 3.23.0
-      '@shapediver/viewer.shared.node-tree': 3.23.0
-      '@shapediver/viewer.shared.services': 3.23.0
-      '@shapediver/viewer.shared.types': 3.23.0
+      '@shapediver/viewer.shared.build-data': 3.23.1
+      '@shapediver/viewer.shared.math': 3.23.1
+      '@shapediver/viewer.shared.node-tree': 3.23.1
+      '@shapediver/viewer.shared.services': 3.23.1
+      '@shapediver/viewer.shared.types': 3.23.1
       '@types/qrcode': 1.5.6
       '@types/three': 0.184.1
       gl-matrix: 3.4.4
       qrcode: 1.5.4
       three: 0.184.0
 
-  '@shapediver/viewer@3.23.0':
+  '@shapediver/viewer@3.23.1':
     dependencies:
       '@shapediver/sdk.geometry-api-sdk-v2': 4.2.2
-      '@shapediver/viewer.api.general': 3.23.0
-      '@shapediver/viewer.creation-control-center.session': 3.23.0
-      '@shapediver/viewer.creation-control-center.viewport': 3.23.0
-      '@shapediver/viewer.data-engine.data-engine': 3.23.0
-      '@shapediver/viewer.data-engine.geometry-engine': 3.23.0
-      '@shapediver/viewer.data-engine.material-engine': 3.23.0
-      '@shapediver/viewer.rendering-engine.camera-engine': 3.23.0
-      '@shapediver/viewer.rendering-engine.light-engine': 3.23.0
-      '@shapediver/viewer.rendering-engine.rendering-engine': 3.23.0
-      '@shapediver/viewer.rendering-engine.rendering-engine-threejs': 3.23.0
-      '@shapediver/viewer.session': 3.23.0
-      '@shapediver/viewer.session-engine.session-engine': 3.23.0
-      '@shapediver/viewer.shared.math': 3.23.0
-      '@shapediver/viewer.shared.node-tree': 3.23.0
-      '@shapediver/viewer.shared.services': 3.23.0
-      '@shapediver/viewer.shared.types': 3.23.0
-      '@shapediver/viewer.viewport': 3.23.0
+      '@shapediver/viewer.api.general': 3.23.1
+      '@shapediver/viewer.creation-control-center.session': 3.23.1
+      '@shapediver/viewer.creation-control-center.viewport': 3.23.1
+      '@shapediver/viewer.data-engine.data-engine': 3.23.1
+      '@shapediver/viewer.data-engine.geometry-engine': 3.23.1
+      '@shapediver/viewer.data-engine.material-engine': 3.23.1
+      '@shapediver/viewer.rendering-engine.camera-engine': 3.23.1
+      '@shapediver/viewer.rendering-engine.light-engine': 3.23.1
+      '@shapediver/viewer.rendering-engine.rendering-engine': 3.23.1
+      '@shapediver/viewer.rendering-engine.rendering-engine-threejs': 3.23.1
+      '@shapediver/viewer.session': 3.23.1
+      '@shapediver/viewer.session-engine.session-engine': 3.23.1
+      '@shapediver/viewer.shared.math': 3.23.1
+      '@shapediver/viewer.shared.node-tree': 3.23.1
+      '@shapediver/viewer.shared.services': 3.23.1
+      '@shapediver/viewer.shared.types': 3.23.1
+      '@shapediver/viewer.viewport': 3.23.1
 
   '@shikijs/engine-oniguruma@3.23.0':
     dependencies:
@@ -7066,10 +7113,10 @@ snapshots:
   '@unrs/resolver-binding-win32-x64-msvc@1.12.2':
     optional: true
 
-  '@vitejs/plugin-react@6.1.2(vite@8.3.5(@types/node@24.19.1)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))':
+  '@vitejs/plugin-react@6.1.2(vite@8.3.7(@types/node@24.19.1)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1))':
     dependencies:
       '@rolldown/pluginutils': 1.0.1
-      vite: 8.3.5(@types/node@24.19.1)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1)
+      vite: 8.3.7(@types/node@24.19.1)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1)
 
   acorn-jsx@5.3.2(acorn@8.19.0):
     dependencies:
@@ -7564,7 +7611,7 @@ snapshots:
       '@babel/runtime': 7.29.10
       csstype: 3.2.3
 
-  dompurify@3.4.17:
+  dompurify@3.5.1:
     optionalDependencies:
       '@types/trusted-types': 2.0.7
 
@@ -7733,7 +7780,7 @@ snapshots:
       is-date-object: 1.1.0
       is-symbol: 1.1.1
 
-  es-toolkit@1.53.0: {}
+  es-toolkit@1.53.2: {}
 
   esbuild@0.28.2:
     optionalDependencies:
@@ -9686,7 +9733,7 @@ snapshots:
       '@reduxjs/toolkit': 2.13.0(react-redux@9.3.0(@types/react@19.3.0)(react@19.3.1)(redux@5.0.1))(react@19.3.1)
       clsx: 2.1.1
       decimal.js-light: 2.5.1
-      es-toolkit: 1.53.0
+      es-toolkit: 1.53.2
       eventemitter3: 5.0.4
       immer: 11.2.9
       react: 19.3.1
@@ -9814,26 +9861,27 @@ snapshots:
 
   rfdc@1.4.1: {}
 
-  rolldown@1.2.15:
+  rolldown@1.2.19:
     dependencies:
-      '@oxc-project/types': 0.155.0
+      '@oxc-project/types': 0.156.0
       '@rolldown/pluginutils': 1.0.1
     optionalDependencies:
-      '@rolldown/binding-android-arm-eabi': 1.2.15
-      '@rolldown/binding-android-arm64': 1.2.15
-      '@rolldown/binding-darwin-arm64': 1.2.15
-      '@rolldown/binding-darwin-x64': 1.2.15
-      '@rolldown/binding-freebsd-x64': 1.2.15
-      '@rolldown/binding-linux-arm-gnueabihf': 1.2.15
-      '@rolldown/binding-linux-arm64-gnu': 1.2.15
-      '@rolldown/binding-linux-arm64-musl': 1.2.15
-      '@rolldown/binding-linux-ppc64-gnu': 1.2.15
-      '@rolldown/binding-linux-s390x-gnu': 1.2.15
-      '@rolldown/binding-linux-x64-gnu': 1.2.15
-      '@rolldown/binding-linux-x64-musl': 1.2.15
-      '@rolldown/binding-openharmony-arm64': 1.2.15
-      '@rolldown/binding-win32-arm64-msvc': 1.2.15
-      '@rolldown/binding-win32-x64-msvc': 1.2.15
+      '@rolldown/binding-android-arm-eabi': 1.2.19
+      '@rolldown/binding-android-arm64': 1.2.19
+      '@rolldown/binding-darwin-arm64': 1.2.19
+      '@rolldown/binding-darwin-x64': 1.2.19
+      '@rolldown/binding-freebsd-x64': 1.2.19
+      '@rolldown/binding-linux-arm-gnueabihf': 1.2.19
+      '@rolldown/binding-linux-arm64-gnu': 1.2.19
+      '@rolldown/binding-linux-arm64-musl': 1.2.19
+      '@rolldown/binding-linux-ppc64-gnu': 1.2.19
+      '@rolldown/binding-linux-s390x-gnu': 1.2.19
+      '@rolldown/binding-linux-x64-gnu': 1.2.19
+      '@rolldown/binding-linux-x64-musl': 1.2.19
+      '@rolldown/binding-openharmony-arm64': 1.2.19
+      '@rolldown/binding-wasm32-wasi': 1.2.19
+      '@rolldown/binding-win32-arm64-msvc': 1.2.19
+      '@rolldown/binding-win32-x64-msvc': 1.2.19
 
   rrweb-cssom@0.8.0: {}
 
@@ -10510,23 +10558,23 @@ snapshots:
 
   vite-bundle-analyzer@1.3.9: {}
 
-  vite-plugin-svgr@5.2.0(supports-color@8.1.1)(typescript@6.0.3)(vite@8.3.5(@types/node@24.19.1)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1)):
+  vite-plugin-svgr@5.2.0(supports-color@8.1.1)(typescript@6.0.3)(vite@8.3.7(@types/node@24.19.1)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1)):
     dependencies:
       '@rollup/pluginutils': 5.4.0
       '@svgr/core': 8.1.0(supports-color@8.1.1)(typescript@6.0.3)
       '@svgr/plugin-jsx': 8.1.0(@svgr/core@8.1.0(supports-color@8.1.1)(typescript@6.0.3))(supports-color@8.1.1)
-      vite: 8.3.5(@types/node@24.19.1)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1)
+      vite: 8.3.7(@types/node@24.19.1)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1)
     transitivePeerDependencies:
       - rollup
       - supports-color
       - typescript
 
-  vite@8.3.5(@types/node@24.19.1)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1):
+  vite@8.3.7(@types/node@24.19.1)(esbuild@0.28.2)(tsx@4.23.15)(yaml@2.9.1):
     dependencies:
       lightningcss: 1.33.0
       picomatch: 4.0.7
       postcss: 8.5.32
-      rolldown: 1.2.15
+      rolldown: 1.2.19
       tinyglobby: 0.2.17
     optionalDependencies:
       '@types/node': 24.19.1

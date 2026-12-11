@@ -1,0 +1,27 @@
+{
+	"version": "1.0",
+	"sessions": [
+		{
+			"id": "default",
+			"ticket": "f447479a164edd5eaff704f15bc181404f35b949d399e4428c3328846b26a3649bb846228eeda0d93dcd4395232c6af56fcbb48c576cfddcdbc8c5137c71e0a26f776309a0f539a6cfa2efbc2851f953f0abf283365ade3afbb907dadda0b8b147e3579d012fac-fdc1e8ec7c10b9bdaf652491cf5524c5",
+			"modelViewUrl": "https://sdr7euc1.eu-central-1.shapediver.com",
+			"acceptRejectMode": false
+		}
+	],
+	"appBuilderOverride": {
+		"version": "1.0",
+		"containers": [
+			{
+				"name": "right",
+				"widgets": [
+					{
+						"type": "text",
+						"props": {
+							"markdown": "### Wide table\n\n| Name | UID | Path | Status |\n| --- | --- | --- | --- |\n| Export definition | 0123456789abcdef0123456789abcdef | C:/Users/someone/AppData/Local/Exports/very/long/folder/structure/export-definition.zip | Done |\n| Second export | fedcba9876543210fedcba9876543210 | C:/Users/someone/AppData/Local/Exports/another/long/folder/structure/second-export.zip | Pending |\n\n### Small table\n\n| Key | Value |\n| --- | --- |\n| A | 1 |\n| B | 2 |\n\n### List\n\n- Saved to `C:/Users/someone/AppData/Local/Exports/very/long/folder/structure/export-definition-0123456789abcdef.zip` for later\n- Short item\n- Details:\n\n  | Name | UID | Path |\n  | --- | --- | --- |\n  | Nested export | 0123456789abcdef0123456789abcdef | C:/Users/someone/AppData/Local/Exports/very/long/folder/structure/nested-export.zip |\n\n### Steps\n\n1. Run this:\n\n   ```\n   const nestedLongLine = \"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\";\n   ```\n\n### Paragraph\n\nSee https://example.com/very/long/path/without/any/spaces/that/keeps/going/and/going/0123456789abcdef0123456789abcdef/index.html?query=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa for details.\n\nPath `C:/Users/someone/AppData/Local/Exports/very/long/folder/structure/paragraph-export-0123456789abcdef.zip` in a paragraph.\n\nWord: wwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww end.\n\n### Code\n\n```\nconst longLine = \"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\";\n```"
+						}
+					}
+				]
+			}
+		]
+	}
+}
