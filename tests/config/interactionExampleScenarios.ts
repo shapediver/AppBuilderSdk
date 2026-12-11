@@ -1441,13 +1441,15 @@ const suspendScenarios: ScenarioActionConfig[] = [
 /**
  * SS-10021: `selectionColor` with `merge: true` changes only the given
  * properties of the material of each selected object (here the color, the
- * other properties of its own material stay). Needs Viewer 3.23.2. Older
- * Viewers make App Builder log a warning and use the replace effect, so the
+ * other properties of its own material stay). Needs a Viewer with merge
+ * support (3.24.0-next.89 or later). Older Viewers make App Builder log a
+ * warning and use the replace effect, so the
  * scenario fails on the warning (caught by a console listener from before
- * page load) and when the selected box has no merged material. It also fails
- * when the box's own material is too close to the defaults to tell merge from
- * replace. It is registered but fails until the app uses Viewer 3.23.2.
- * Selecting alone leaves Confirm hidden.
+ * page load) and when the selection entry is not a merge entry (the Viewer
+ * adds a `remerge` callback only to those). Boxes without a material of their
+ * own are merged onto the viewport default material, so their properties are
+ * not compared; the merge onto an object's own material is covered by the
+ * Viewer e2e test. Selecting alone leaves Confirm disabled.
  */
 const mergeWarnings: string[] = [];
 
@@ -1475,7 +1477,7 @@ const selectionMergeScenarios: ScenarioActionConfig[] = [
 					await expect(cancelButton(page)).toBeVisible();
 					await clickNode(page, BOX);
 					// a selection alone is not a change
-					await expect(confirmButton(page)).toBeHidden();
+					await expect(confirmButton(page)).toBeDisabled();
 					expect(
 						mergeWarnings,
 						"the Viewer does not support merge (needs 3.23.2)",
@@ -1536,33 +1538,32 @@ const selectionMergeScenarios: ScenarioActionConfig[] = [
 								});
 						}
 						return geometries.map((data) => {
-							const selected = data.effectMaterials.find(
+							const entry = data.effectMaterials.find(
 								(e: any) => hex(e.material?.color) === "ff0000",
-							)?.material;
+							);
+							const selected = entry?.material;
 							const original = props(data.material);
 							const effect = props(selected);
-							// a replace material (built from the definition) must be told
-							// apart from the original, so the original must not be all defaults
-							const distinguishable =
-								!!data.material &&
-								JSON.stringify(original) !==
-									JSON.stringify(
-										props(new data.material.constructor()),
-									);
+							const hasOwn = !!data.material;
 							return {
-								distinguishable,
+								// only entries of a merge effect have a remerge callback
+								merged: typeof entry?.remerge === "function",
 								found: !!selected,
 								differs:
 									!!selected && selected !== data.material,
+								// without a material of its own the merge goes onto the
+								// viewport default material, so there is nothing to compare
 								sameClass:
-									!!selected &&
-									selected.constructor ===
-										data.material?.constructor,
+									!hasOwn ||
+									(!!selected &&
+										selected.constructor ===
+											data.material.constructor),
 								original,
 								effect,
 								keepsProperties:
+									!hasOwn ||
 									JSON.stringify(original) ===
-									JSON.stringify(effect),
+										JSON.stringify(effect),
 								colors: data.effectMaterials.map((e: any) =>
 									hex(e.material?.color),
 								),
@@ -1575,15 +1576,11 @@ const selectionMergeScenarios: ScenarioActionConfig[] = [
 					).toBeGreaterThan(0);
 					for (const geometry of merged)
 						expect(
-							geometry.distinguishable,
-							"the material of the box is too close to the defaults to tell merge from replace",
-						).toBe(true);
-					for (const geometry of merged)
-						expect(
 							geometry,
 							"merged effect material",
 						).toMatchObject({
 							found: true,
+							merged: true,
 							differs: true,
 							sameClass: true,
 							keepsProperties: true,
