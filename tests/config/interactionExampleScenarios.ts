@@ -1441,9 +1441,10 @@ const suspendScenarios: ScenarioActionConfig[] = [
 /**
  * SS-10021: `selectionColor` with `merge: true` changes only the given
  * properties of the material of each selected object (here the color, the
- * other properties of its own material stay). Needs a Viewer with merge
+ * other properties of its own material stay). The example's definition has
+ * no `type`, which a merge definition doesn't need. Needs a Viewer with merge
  * support (3.24.0-next.89 or later). Older Viewers make App Builder log a
- * warning and use the replace effect, so the
+ * warning and use the default effect (no `type` to replace with), so the
  * scenario fails on the warning (caught by a console listener from before
  * page load) and when the selection entry is not a merge entry (the Viewer
  * adds a `remerge` callback only to those). Boxes without a material of their
