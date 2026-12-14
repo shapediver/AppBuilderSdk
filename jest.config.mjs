@@ -33,6 +33,9 @@ export default {
 	],
 
 	moduleNameMapper: {
+		// Reads import.meta.env (Vite only); must come before the @AppBuilderLib mapping.
+		"^@AppBuilderLib/shared/config/storeSettings$":
+			"<rootDir>/tests/jest/storeSettings.cjs",
 		"^@AppBuilderLib/(.*)$": "<rootDir>/src/shared/$1",
 		"^@AppBuilderShared/(.*)$": "<rootDir>/src/shared/$1",
 		"^~/(.*)$": "<rootDir>/src/$1",
