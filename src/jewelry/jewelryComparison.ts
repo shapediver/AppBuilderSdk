@@ -25,8 +25,10 @@ import {
 	sessions,
 } from "@shapediver/viewer.session";
 import {
+	CAMERA_TYPE,
 	ENVIRONMENT_MAP,
 	EVENTTYPE_VIEWPORT,
+	IPerspectiveCameraApi,
 	IPostProcessingEffectDefinition,
 	IViewportApi,
 	IViewportEvent,
@@ -41,6 +43,8 @@ const ENV_MAP = ENVIRONMENT_MAP.JEWELRY_HIGH_CONTRAST;
 
 // #region Settings
 
+// Every property the jewelry-ring example sends: the preset's values, and the
+// example's own values for the properties the preset leaves out.
 const EFFECTS = [
 	{
 		type: "ssao",
@@ -49,18 +53,22 @@ const EFFECTS = [
 			specularOcclusion: "physical",
 			algorithm: "sao",
 			intensity: 1,
-			excludeGems: true,
 			radius: 6,
+			distance: 1,
+			excludeGems: true,
 		},
 	},
 	{
 		type: "ssr",
 		properties: {
 			compositing: "specular",
-			refineHits: false,
 			tracer: "screen",
+			refineHits: false,
 			distance: 5,
 			thickness: 0.625,
+			intensity: 1,
+			maxRoughness: 0.3,
+			steps: 16,
 			enableOnMobile: false,
 		},
 	},
@@ -73,9 +81,30 @@ const EFFECTS = [
 			highlightsOnly: true,
 			backgroundBloom: false,
 			filter: "dualFilter",
+			highlightLimit: 8,
 		},
 	},
 ] as unknown as IPostProcessingEffectDefinition[];
+
+/**
+ * The camera of the jewelry-ring example, which matches the iJewel scene
+ * (fov 25, rotateSpeed 2): field of view, rotation per mouse movement, and the
+ * damping ends at 0.5 pixels per frame instead of coasting about a second.
+ */
+const applyJewelryCamera = (viewport: IViewportApi) => {
+	const camera = viewport.camera;
+	if (!camera) return false;
+	camera.rotationSpeed = 2;
+	camera.dampingStopPixels = 0.5;
+	if (camera.type === CAMERA_TYPE.PERSPECTIVE) {
+		const perspective = camera as IPerspectiveCameraApi;
+		if (perspective.fov !== 25) {
+			perspective.fov = 25;
+			return true;
+		}
+	}
+	return false;
+};
 
 /** The jewelry settings of the Viewer's jewelry-ring example ("Reference matching"). */
 const applyJewelrySettings = (viewport: IViewportApi) => {
@@ -131,6 +160,9 @@ const applyJewelrySettings = (viewport: IViewportApi) => {
 	const tokens = viewport.postProcessing.getEffectTokens();
 	for (const token in tokens) viewport.postProcessing.removeEffect(token);
 	for (const effect of EFFECTS) viewport.postProcessing.addEffect(effect);
+	// a narrower field of view: frame the scene again
+	if (applyJewelryCamera(viewport))
+		void viewport.camera?.zoomTo(undefined, {duration: 0});
 	viewport.render();
 };
 
@@ -311,6 +343,13 @@ for (const type of [
 		if (session) processSession(session);
 	});
 }
+// fov 25 instead of the model's: frame the loaded model again
+addListener(EVENTTYPE_SESSION.SESSION_CREATED, () => {
+	for (const viewport of Object.values(viewports)) {
+		applyJewelryCamera(viewport);
+		void viewport.camera?.zoomTo(undefined, {duration: 0});
+	}
+});
 for (const viewport of Object.values(viewports)) applyJewelrySettings(viewport);
 for (const session of Object.values(sessions)) processSession(session);
 
