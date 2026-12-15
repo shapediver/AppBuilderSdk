@@ -154,6 +154,10 @@ const applyJewelrySettings = (viewport: IViewportApi) => {
 	// environment: filtering before the map, so that the map is filtered once
 	v.environmentMapFiltering = "gaussian";
 	applySceneEnvironmentMap(viewport);
+	// white background like the iJewel scene (it does not tone map the
+	// background, and neither do we)
+	v.clearColor = "#ffffff";
+	v.clearAlpha = 1;
 	v.environmentMapIntensity = 1;
 	v.environmentMapAsBackground = false;
 	v.environmentMapPbrMode = "modern";
