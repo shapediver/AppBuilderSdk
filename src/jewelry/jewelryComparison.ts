@@ -39,7 +39,17 @@ import {staticMaterialDatabase} from "./staticMaterialDatabase";
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Definition = {[key: string]: any};
 
+/** The map of the stones: our jewelry map. */
 const ENV_MAP = ENVIRONMENT_MAP.JEWELRY_HIGH_CONTRAST;
+/**
+ * The map of the scene (metal): the iJewel scene's env_metal_010.exr, converted
+ * to .hdr (1024 x 512) and shipped in public/jewelry, turned by the iJewel
+ * scene's sceneEnvironmentRotation of 2.5519 rad around the vertical axis
+ * (quaternion in the y-up convention of three.js, as iJewel uses).
+ */
+const SCENE_ENV_MAP = new URL("jewelry/env_metal_010.hdr", document.baseURI)
+	.href;
+const SCENE_ENV_ROTATION = 2.5519004438958452;
 
 // #region Settings
 
@@ -112,7 +122,13 @@ const applyJewelrySettings = (viewport: IViewportApi) => {
 	const v = viewport as any;
 	// environment: filtering before the map, so that the map is filtered once
 	v.environmentMapFiltering = "gaussian";
-	v.environmentMap = ENV_MAP;
+	v.environmentMap = SCENE_ENV_MAP;
+	v.environmentMapRotation = [
+		0,
+		Math.sin(SCENE_ENV_ROTATION / 2),
+		0,
+		Math.cos(SCENE_ENV_ROTATION / 2),
+	];
 	v.environmentMapIntensity = 1;
 	v.environmentMapAsBackground = false;
 	v.environmentMapPbrMode = "modern";
@@ -140,7 +156,8 @@ const applyJewelrySettings = (viewport: IViewportApi) => {
 	v.accumulationMode = "hdr";
 	v.renderScaleWhileMoving = 1;
 	v.renderScaleFilter = "sharp";
-	v.renderScaleWhileMovingMin = 0.5;
+	// the preset's 0.5 looked too soft while moving
+	v.renderScaleWhileMovingMin = 0.75;
 	v.settleReflectionsOverFrames = true;
 	v.beautyRenderBlendingDuration = 0;
 	v.maximumRenderingSize = {width: 3840, height: 2160};
