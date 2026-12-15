@@ -231,14 +231,14 @@ const applyJewelrySettings = (viewport: IViewportApi) => {
 	// ground and shadows
 	v.groundPlaneVisibility = false;
 	v.gridVisibility = false;
-	// Tuned against the iJewel page from its own camera (viewer 3.24.0-dev.333).
-	// iJewel bakes a soft shadow from a light spread over the upper hemisphere,
-	// 0.25 below the ring; ours projects straight down, so it stays about half
-	// as dark and narrower. Darkness and height above these values change little.
+	// Tuned against the iJewel page from its own camera (viewer 3.24.0-dev.333):
+	// the darkening below the ring is within about 10 levels of iJewel's baked
+	// shadow. Opacity above 1 is not clamped and is what makes it dark enough;
+	// darkness above 4 changes little.
 	v.contactShadowVisibility = true;
-	v.contactShadowBlur = 5;
+	v.contactShadowBlur = 6.5;
 	v.contactShadowDarkness = 4;
-	v.contactShadowOpacity = 1;
+	v.contactShadowOpacity = 2.7;
 	v.contactShadowHeight = 0.5;
 	// post-processing: replace the model's effects
 	v.postProcessing.hdr = true;
