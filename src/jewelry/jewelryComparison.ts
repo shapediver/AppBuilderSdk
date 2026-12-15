@@ -51,6 +51,25 @@ const SCENE_ENV_MAP = new URL("jewelry/env_metal_010.hdr", document.baseURI)
 	.href;
 const SCENE_ENV_ROTATION = 2.5519004438958452;
 
+/**
+ * Which map lights the scene (metal): "ijewel" (default) or "ours"
+ * (jewelry_high_contrast, unrotated). URL parameter `envMap=ours|ijewel` and
+ * the switch at the top left of the page.
+ */
+type SceneEnvChoice = "ijewel" | "ours";
+let sceneEnvChoice: SceneEnvChoice =
+	new URLSearchParams(location.search).get("envMap") === "ours"
+		? "ours"
+		: "ijewel";
+
+const applySceneEnvironmentMap = (viewport: IViewportApi) => {
+	// eslint-disable-next-line @typescript-eslint/no-explicit-any
+	const v = viewport as any;
+	const angle = sceneEnvChoice === "ijewel" ? SCENE_ENV_ROTATION : 0;
+	v.environmentMap = sceneEnvChoice === "ijewel" ? SCENE_ENV_MAP : ENV_MAP;
+	v.environmentMapRotation = [0, Math.sin(angle / 2), 0, Math.cos(angle / 2)];
+};
+
 // #region Settings
 
 // Every property the jewelry-ring example sends: the preset's values, and the
@@ -122,13 +141,7 @@ const applyJewelrySettings = (viewport: IViewportApi) => {
 	const v = viewport as any;
 	// environment: filtering before the map, so that the map is filtered once
 	v.environmentMapFiltering = "gaussian";
-	v.environmentMap = SCENE_ENV_MAP;
-	v.environmentMapRotation = [
-		0,
-		Math.sin(SCENE_ENV_ROTATION / 2),
-		0,
-		Math.cos(SCENE_ENV_ROTATION / 2),
-	];
+	applySceneEnvironmentMap(viewport);
 	v.environmentMapIntensity = 1;
 	v.environmentMapAsBackground = false;
 	v.environmentMapPbrMode = "modern";
@@ -371,3 +384,58 @@ for (const viewport of Object.values(viewports)) applyJewelrySettings(viewport);
 for (const session of Object.values(sessions)) processSession(session);
 
 // #endregion Listeners
+
+// #region Environment map switch
+
+/** A small switch at the top left of the page: which map lights the metal. */
+const createEnvironmentMapSwitch = () => {
+	const box = document.createElement("div");
+	box.style.cssText =
+		"position:fixed;top:8px;left:8px;z-index:100000;display:flex;gap:4px;" +
+		"align-items:center;padding:4px 6px;border-radius:6px;" +
+		"background:rgba(0,0,0,0.65);color:#fff;font:12px/1.2 sans-serif;";
+	const label = document.createElement("span");
+	label.textContent = "Metal env map:";
+	box.appendChild(label);
+	const buttons: {[key in SceneEnvChoice]: HTMLButtonElement} = {
+		ijewel: document.createElement("button"),
+		ours: document.createElement("button"),
+	};
+	const refresh = () => {
+		for (const key of Object.keys(buttons) as SceneEnvChoice[]) {
+			const active = key === sceneEnvChoice;
+			buttons[key].style.cssText =
+				"cursor:pointer;border:1px solid #fff;border-radius:4px;" +
+				"padding:2px 6px;font:inherit;" +
+				(active
+					? "background:#fff;color:#000;"
+					: "background:transparent;color:#fff;");
+		}
+	};
+	buttons.ijewel.textContent = "iJewel (env_metal_010)";
+	buttons.ours.textContent = "Ours (jewelry_high_contrast)";
+	for (const key of Object.keys(buttons) as SceneEnvChoice[]) {
+		buttons[key].onclick = () => {
+			if (sceneEnvChoice === key) return;
+			sceneEnvChoice = key;
+			const parameters = new URLSearchParams(location.search);
+			parameters.set("envMap", key);
+			history.replaceState(null, "", `?${parameters}`);
+			for (const viewport of Object.values(viewports)) {
+				applySceneEnvironmentMap(viewport);
+				viewport.render();
+			}
+			refresh();
+		};
+		box.appendChild(buttons[key]);
+	}
+	refresh();
+	document.body.appendChild(box);
+};
+if (document.body) createEnvironmentMapSwitch();
+else
+	document.addEventListener("DOMContentLoaded", createEnvironmentMapSwitch, {
+		once: true,
+	});
+
+// #endregion Environment map switch
