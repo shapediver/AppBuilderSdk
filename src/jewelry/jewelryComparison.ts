@@ -52,21 +52,59 @@ const SCENE_ENV_MAP = new URL("jewelry/env_metal_010.hdr", document.baseURI)
 const SCENE_ENV_ROTATION = 2.5519004438958452;
 
 /**
- * Which map lights the scene (metal): "ijewel" (default) or "ours"
- * (jewelry_high_contrast, unrotated). URL parameter `envMap=ours|ijewel` and
- * the switch at the top left of the page.
+ * The maps that can light the scene (metal), chosen with the drop-down at the
+ * top left of the page or the URL parameter `envMap=<key>`. Our maps are the
+ * built-in ones closest to iJewel's metal map (soft studios with large light
+ * panels, by a comparison of blurred luminance, hardness and colour), plus
+ * jewelry_high_contrast (the jewelry preset's map). Our maps are not rotated.
  */
-type SceneEnvChoice = "ijewel" | "ours";
-let sceneEnvChoice: SceneEnvChoice =
-	new URLSearchParams(location.search).get("envMap") === "ours"
-		? "ours"
-		: "ijewel";
+const SCENE_ENV_OPTIONS: {
+	key: string;
+	label: string;
+	map: string;
+	rotation: number;
+}[] = [
+	{
+		key: "ijewel",
+		label: "iJewel: env_metal_010",
+		map: SCENE_ENV_MAP,
+		rotation: SCENE_ENV_ROTATION,
+	},
+	{
+		key: "neutral",
+		label: "Ours: neutral (closest)",
+		map: "neutral",
+		rotation: 0,
+	},
+	{
+		key: "default_studio",
+		label: "Ours: default_studio",
+		map: ENVIRONMENT_MAP.DEFAULT_STUDIO,
+		rotation: 0,
+	},
+	{
+		key: "jewelry_studio",
+		label: "Ours: jewelry_studio",
+		map: ENVIRONMENT_MAP.JEWELRY_STUDIO,
+		rotation: 0,
+	},
+	{
+		key: "ours",
+		label: "Ours: jewelry_high_contrast (preset)",
+		map: ENV_MAP,
+		rotation: 0,
+	},
+];
+let sceneEnvChoice =
+	SCENE_ENV_OPTIONS.find(
+		(o) => o.key === new URLSearchParams(location.search).get("envMap"),
+	) ?? SCENE_ENV_OPTIONS[0];
 
 const applySceneEnvironmentMap = (viewport: IViewportApi) => {
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	const v = viewport as any;
-	const angle = sceneEnvChoice === "ijewel" ? SCENE_ENV_ROTATION : 0;
-	v.environmentMap = sceneEnvChoice === "ijewel" ? SCENE_ENV_MAP : ENV_MAP;
+	const angle = sceneEnvChoice.rotation;
+	v.environmentMap = sceneEnvChoice.map;
 	v.environmentMapRotation = [0, Math.sin(angle / 2), 0, Math.cos(angle / 2)];
 };
 
@@ -413,39 +451,30 @@ const createEnvironmentMapSwitch = () => {
 	const label = document.createElement("span");
 	label.textContent = "Metal env map:";
 	box.appendChild(label);
-	const buttons: {[key in SceneEnvChoice]: HTMLButtonElement} = {
-		ijewel: document.createElement("button"),
-		ours: document.createElement("button"),
-	};
-	const refresh = () => {
-		for (const key of Object.keys(buttons) as SceneEnvChoice[]) {
-			const active = key === sceneEnvChoice;
-			buttons[key].style.cssText =
-				"cursor:pointer;border:1px solid #fff;border-radius:4px;" +
-				"padding:2px 6px;font:inherit;" +
-				(active
-					? "background:#fff;color:#000;"
-					: "background:transparent;color:#fff;");
+	const select = document.createElement("select");
+	select.style.cssText =
+		"cursor:pointer;border:1px solid #fff;border-radius:4px;padding:2px 4px;" +
+		"font:inherit;background:#fff;color:#000;";
+	for (const option of SCENE_ENV_OPTIONS) {
+		const element = document.createElement("option");
+		element.value = option.key;
+		element.textContent = option.label;
+		select.appendChild(element);
+	}
+	select.value = sceneEnvChoice.key;
+	select.onchange = () => {
+		const choice = SCENE_ENV_OPTIONS.find((o) => o.key === select.value);
+		if (!choice || choice === sceneEnvChoice) return;
+		sceneEnvChoice = choice;
+		const parameters = new URLSearchParams(location.search);
+		parameters.set("envMap", choice.key);
+		history.replaceState(null, "", `?${parameters}`);
+		for (const viewport of Object.values(viewports)) {
+			applySceneEnvironmentMap(viewport);
+			viewport.render();
 		}
 	};
-	buttons.ijewel.textContent = "iJewel (env_metal_010)";
-	buttons.ours.textContent = "Ours (jewelry_high_contrast)";
-	for (const key of Object.keys(buttons) as SceneEnvChoice[]) {
-		buttons[key].onclick = () => {
-			if (sceneEnvChoice === key) return;
-			sceneEnvChoice = key;
-			const parameters = new URLSearchParams(location.search);
-			parameters.set("envMap", key);
-			history.replaceState(null, "", `?${parameters}`);
-			for (const viewport of Object.values(viewports)) {
-				applySceneEnvironmentMap(viewport);
-				viewport.render();
-			}
-			refresh();
-		};
-		box.appendChild(buttons[key]);
-	}
-	refresh();
+	box.appendChild(select);
 	document.body.appendChild(box);
 };
 if (document.body) createEnvironmentMapSwitch();
