@@ -724,8 +724,11 @@ export const scenarioActions: ScenarioActionConfig[] = [
 		params: {g: "example-agent-override-only-logged-out.json"},
 		actions: async (page) => {
 			skipWhenSettingsAgentsAllowed();
-			// positive control: the page rendered parameter UI
-			await expect(getParameterElement(page, "Length")).toBeVisible();
+			// positive control: the fallback parameter UI rendered (its
+			// "Geometry" accordion is collapsed, so check the header)
+			await expect(
+				page.getByRole("button", {name: "Geometry"}),
+			).toBeVisible();
 			await expectNoAgentButtons(page, []);
 		},
 	},
