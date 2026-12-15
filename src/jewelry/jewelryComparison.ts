@@ -169,78 +169,6 @@ const ZOOM_FACTOR = (() => {
 	return Number.isFinite(value) && value > 0 ? value : 1.5;
 })();
 
-/**
- * Contact shadow values, adjustable with the sliders at the top left of the
- * page and kept in the URL (parameter names below).
- *
- * The defaults are tuned against the iJewel page from its own camera (viewer
- * 3.24.0-dev.333): the darkening below the ring is within about 10 levels of
- * iJewel's baked shadow. Opacity above 1 is not clamped and is what makes it
- * dark enough; darkness above 4 changes little.
- */
-type ContactShadowProperty =
-	| "contactShadowOpacity"
-	| "contactShadowBlur"
-	| "contactShadowDarkness"
-	| "contactShadowHeight";
-const CONTACT_SHADOW_CONTROLS: {
-	property: ContactShadowProperty;
-	parameter: string;
-	label: string;
-	min: number;
-	max: number;
-	step: number;
-	value: number;
-}[] = [
-	{
-		property: "contactShadowOpacity",
-		parameter: "csOpacity",
-		label: "Shadow opacity",
-		min: 0,
-		max: 6,
-		step: 0.1,
-		value: 2.7,
-	},
-	{
-		property: "contactShadowBlur",
-		parameter: "csBlur",
-		label: "Shadow blur",
-		min: 0,
-		max: 15,
-		step: 0.5,
-		value: 6.5,
-	},
-	{
-		property: "contactShadowDarkness",
-		parameter: "csDarkness",
-		label: "Shadow darkness",
-		min: 0,
-		max: 10,
-		step: 0.1,
-		value: 4,
-	},
-	{
-		property: "contactShadowHeight",
-		parameter: "csHeight",
-		label: "Shadow height",
-		min: 0.05,
-		max: 2,
-		step: 0.05,
-		value: 0.5,
-	},
-];
-const CONTACT_SHADOW_DEFAULTS = CONTACT_SHADOW_CONTROLS.map((c) => c.value);
-for (const control of CONTACT_SHADOW_CONTROLS) {
-	const raw = new URLSearchParams(location.search).get(control.parameter);
-	const value = raw === null ? NaN : Number(raw);
-	if (Number.isFinite(value)) control.value = value;
-}
-
-const applyContactShadow = (viewport: IViewportApi) => {
-	for (const control of CONTACT_SHADOW_CONTROLS)
-		viewport[control.property] = control.value;
-};
-
 const applyJewelryCamera = (viewport: IViewportApi) => {
 	const camera = viewport.camera;
 	if (!camera) return false;
@@ -303,8 +231,12 @@ const applyJewelrySettings = (viewport: IViewportApi) => {
 	// ground and shadows
 	v.groundPlaneVisibility = false;
 	v.gridVisibility = false;
+	// chosen by eye against the iJewel page (viewer 3.24.0-dev.333)
 	v.contactShadowVisibility = true;
-	applyContactShadow(viewport);
+	v.contactShadowOpacity = 1;
+	v.contactShadowBlur = 2.5;
+	v.contactShadowDarkness = 10;
+	v.contactShadowHeight = 0.15;
 	// post-processing: replace the model's effects
 	v.postProcessing.hdr = true;
 	v.postProcessing.antiAliasingOnAccumulation = false;
@@ -511,22 +443,16 @@ for (const session of Object.values(sessions)) processSession(session);
 
 // #region Environment map switch
 
-/**
- * A small panel at the top left of the page: which map lights the metal, and
- * sliders for the contact shadow.
- */
+/** A small switch at the top left of the page: which map lights the metal. */
 const createEnvironmentMapSwitch = () => {
 	const box = document.createElement("div");
 	box.style.cssText =
-		"position:fixed;top:8px;left:8px;z-index:100000;display:flex;" +
-		"flex-direction:column;gap:4px;padding:4px 6px;border-radius:6px;" +
+		"position:fixed;top:8px;left:8px;z-index:100000;display:flex;gap:4px;" +
+		"align-items:center;padding:4px 6px;border-radius:6px;" +
 		"background:rgba(0,0,0,0.65);color:#fff;font:12px/1.2 sans-serif;";
-	const envRow = document.createElement("div");
-	envRow.style.cssText = "display:flex;gap:4px;align-items:center;";
-	box.appendChild(envRow);
 	const label = document.createElement("span");
 	label.textContent = "Metal env map:";
-	envRow.appendChild(label);
+	box.appendChild(label);
 	const select = document.createElement("select");
 	select.style.cssText =
 		"cursor:pointer;border:1px solid #fff;border-radius:4px;padding:2px 4px;" +
@@ -550,59 +476,7 @@ const createEnvironmentMapSwitch = () => {
 			viewport.render();
 		}
 	};
-	envRow.appendChild(select);
-
-	// contact shadow sliders
-	const applyShadowToAll = () => {
-		const parameters = new URLSearchParams(location.search);
-		for (const control of CONTACT_SHADOW_CONTROLS)
-			parameters.set(control.parameter, String(control.value));
-		history.replaceState(null, "", `?${parameters}`);
-		for (const viewport of Object.values(viewports)) {
-			applyContactShadow(viewport);
-			viewport.render();
-		}
-	};
-	const sliders: {input: HTMLInputElement; output: HTMLSpanElement}[] = [];
-	for (const control of CONTACT_SHADOW_CONTROLS) {
-		const row = document.createElement("label");
-		row.style.cssText =
-			"display:grid;grid-template-columns:110px 140px 36px;gap:6px;" +
-			"align-items:center;";
-		const name = document.createElement("span");
-		name.textContent = control.label;
-		const input = document.createElement("input");
-		input.type = "range";
-		input.min = String(control.min);
-		input.max = String(control.max);
-		input.step = String(control.step);
-		input.value = String(control.value);
-		const output = document.createElement("span");
-		output.textContent = String(control.value);
-		input.oninput = () => {
-			control.value = Number(input.value);
-			output.textContent = input.value;
-			applyShadowToAll();
-		};
-		row.append(name, input, output);
-		box.appendChild(row);
-		sliders.push({input, output});
-	}
-	const reset = document.createElement("button");
-	reset.textContent = "Reset shadow";
-	reset.style.cssText =
-		"align-self:flex-start;cursor:pointer;border:1px solid #fff;" +
-		"border-radius:4px;padding:2px 6px;font:inherit;background:transparent;" +
-		"color:#fff;";
-	reset.onclick = () => {
-		CONTACT_SHADOW_CONTROLS.forEach((control, i) => {
-			control.value = CONTACT_SHADOW_DEFAULTS[i];
-			sliders[i].input.value = String(control.value);
-			sliders[i].output.textContent = String(control.value);
-		});
-		applyShadowToAll();
-	};
-	box.appendChild(reset);
+	box.appendChild(select);
 	document.body.appendChild(box);
 };
 if (document.body) createEnvironmentMapSwitch();
