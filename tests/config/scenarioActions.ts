@@ -118,7 +118,7 @@
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
-import {expect, Page} from "@playwright/test";
+import {expect, Page, test} from "@playwright/test";
 import * as path from "path";
 import {getStandardContainer} from "../helpers/appBuilderContainers";
 import {getParameterElement} from "../helpers/getParameterElement";
@@ -242,6 +242,37 @@ export type ScenarioOpenConfig = Pick<
 
 export interface ScenarioApiActionConfig extends ScenarioOpenConfig {
 	actions: ScenarioNamedAction[];
+}
+
+/**
+ * SS-10922: settings agents are only honored on localhost or with a platform
+ * login, so these scenarios mean nothing against a local dev server.
+ */
+function skipWhenSettingsAgentsAllowed() {
+	const hostname = new URL(
+		process.env.APPBUILDER_BASE_URL?.trim() ||
+			"https://appbuilder.shapediver.com",
+	).hostname;
+	test.skip(
+		hostname === "localhost" || hostname === "127.0.0.1",
+		"settings agents are allowed on localhost, scenario needs a deployed, logged-out host",
+	);
+}
+
+/**
+ * SS-10922: no agent button at all. The default toolbar shows a disabled
+ * placeholder "Agent" until the agent snapshot is taken, then removes it (no
+ * agent) or renames it (agent). A count of 0 passes on the first poll, so wait
+ * a moment first; after the wait, the counts must be 0.
+ */
+async function expectNoAgentButtons(page: Page, names: string[]) {
+	// Give the agent toolbar time to settle (placeholder "Agent" removed or
+	// renamed) before the zero-count checks below.
+	await page.waitForTimeout(2000);
+	const placeholder = page.getByRole("button", {name: "Agent", exact: true});
+	await expect(placeholder).toHaveCount(0);
+	for (const name of ["E2E Override", "E2E Override Only", ...names])
+		await expect(page.getByRole("button", {name})).toHaveCount(0);
 }
 
 export const scenarioActions: ScenarioActionConfig[] = [
@@ -665,6 +696,38 @@ export const scenarioActions: ScenarioActionConfig[] = [
 		slug: "example-cameraAssign",
 		params: {g: "example-cameraAssign.json"},
 		namedActions: scenarioCameraAssignNamedActions,
+	},
+	{
+		// SS-10922: without a ShapeDiver login (the deployed e2e app is logged
+		// out) settings agents (`agentOverride`, `appBuilderOverride.agents`) are
+		// ignored. The model defines no agent in its App Builder output, so no
+		// agent button appears.
+		slug: "example-agent-override-logged-out",
+		params: {g: "example-agent-override-logged-out.json"},
+		actions: async (page) => {
+			skipWhenSettingsAgentsAllowed();
+			// the layout must be rendered, or the checks below pass trivially
+			await expect(
+				page.getByLabel("execute-actions-toolbar"),
+			).toBeVisible();
+			await expect(
+				page.getByText("Use the bottom toolbar.", {exact: false}),
+			).toBeVisible();
+			await expectNoAgentButtons(page, ["E2E Layout Agent"]);
+		},
+	},
+	{
+		// SS-10922: `agentOverride` alone (no `appBuilderOverride`, no agent in
+		// the model) must not create an agent button when logged out. The old
+		// code synthesized an App Builder skeleton for this case.
+		slug: "example-agent-override-only-logged-out",
+		params: {g: "example-agent-override-only-logged-out.json"},
+		actions: async (page) => {
+			skipWhenSettingsAgentsAllowed();
+			// positive control: the page rendered parameter UI
+			await expect(getParameterElement(page, "Length")).toBeVisible();
+			await expectNoAgentButtons(page, []);
+		},
 	},
 	{
 		// SS-10367: hostedAgent iframe uses the same Paper chrome as other
