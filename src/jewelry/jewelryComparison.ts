@@ -278,17 +278,12 @@ const applyMaterials = (session: ISessionApi, node: ITreeNode): number => {
 	return count;
 };
 
-const hooked = new WeakSet<ISessionApi>();
-
-const hookSession = (session: ISessionApi) => {
-	if (hooked.has(session)) return;
-	hooked.add(session);
-	const previous = session.updateCallback;
-	session.updateCallback = async (newNode, oldNode) => {
-		if (previous) await previous(newNode, oldNode);
-		if (newNode) applyMaterials(session, newNode);
-	};
-	// the outputs that are already there
+/**
+ * Replaces the materials of the session's current scene and redraws.
+ * Called on creation and after every customization (the session's
+ * updateCallback is replaced by App Builder, so it is not used here).
+ */
+const processSession = (session: ISessionApi) => {
 	if (applyMaterials(session, session.node) > 0) {
 		session.node.updateVersion();
 		for (const viewport of Object.values(viewports)) viewport.update();
@@ -307,11 +302,16 @@ addListener(EVENTTYPE_VIEWPORT.VIEWPORT_SETTINGS_LOADED, (e) => {
 	const viewport = viewports[(e as IViewportEvent).viewportId];
 	if (viewport) applyJewelrySettings(viewport);
 });
-addListener(EVENTTYPE_SESSION.SESSION_CREATED, (e) => {
-	const session = sessions[(e as ISessionEvent).sessionId];
-	if (session) hookSession(session);
-});
+for (const type of [
+	EVENTTYPE_SESSION.SESSION_CREATED,
+	EVENTTYPE_SESSION.SESSION_CUSTOMIZED,
+]) {
+	addListener(type, (e) => {
+		const session = sessions[(e as ISessionEvent).sessionId];
+		if (session) processSession(session);
+	});
+}
 for (const viewport of Object.values(viewports)) applyJewelrySettings(viewport);
-for (const session of Object.values(sessions)) hookSession(session);
+for (const session of Object.values(sessions)) processSession(session);
 
 // #endregion Listeners
