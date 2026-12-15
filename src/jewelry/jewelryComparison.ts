@@ -1,0 +1,317 @@
+/**
+ * COMPARISON BUILD ONLY (branch task/viewer-update-jewelry, never for production).
+ *
+ * 1. Every viewport gets the jewelry rendering settings through the viewer API
+ *    (the "Reference matching" values of the Viewer's examples/jewelry-ring).
+ *    They are applied again after each settings load, because loading settings
+ *    resets the rendering options that settings don't store.
+ * 2. Materials whose name is in the iJewel material database (the model's
+ *    "MaterialDatabase" output first, then the static database of
+ *    AppBuilderIJewel3D) are replaced by converted ShapeDiver materials:
+ *    webgi DiamondMaterial -> MaterialGemData,
+ *    webgi MeshStandardMaterial2 -> MaterialStandardData.
+ */
+import {
+	addListener,
+	EVENTTYPE_SESSION,
+	GeometryData,
+	ISessionApi,
+	ISessionEvent,
+	ITreeNode,
+	MATERIAL_SIDE,
+	MaterialGemData,
+	MaterialStandardData,
+	SessionOutputData,
+	sessions,
+} from "@shapediver/viewer.session";
+import {
+	ENVIRONMENT_MAP,
+	EVENTTYPE_VIEWPORT,
+	IPostProcessingEffectDefinition,
+	IViewportApi,
+	IViewportEvent,
+	viewports,
+} from "@shapediver/viewer.viewport";
+import {staticMaterialDatabase} from "./staticMaterialDatabase";
+
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+type Definition = {[key: string]: any};
+
+const ENV_MAP = ENVIRONMENT_MAP.JEWELRY_HIGH_CONTRAST;
+
+// #region Settings
+
+const EFFECTS = [
+	{
+		type: "ssao",
+		properties: {
+			mode: "shading",
+			specularOcclusion: "physical",
+			algorithm: "sao",
+			intensity: 1,
+			excludeGems: true,
+			radius: 6,
+		},
+	},
+	{
+		type: "ssr",
+		properties: {
+			compositing: "specular",
+			refineHits: false,
+			tracer: "screen",
+			distance: 5,
+			thickness: 0.625,
+			enableOnMobile: false,
+		},
+	},
+	{
+		type: "bloom",
+		properties: {
+			intensity: 0.2,
+			luminanceThreshold: 2,
+			luminanceSmoothing: 0.5,
+			highlightsOnly: true,
+			backgroundBloom: false,
+			filter: "dualFilter",
+		},
+	},
+] as unknown as IPostProcessingEffectDefinition[];
+
+/** The jewelry settings of the Viewer's jewelry-ring example ("Reference matching"). */
+const applyJewelrySettings = (viewport: IViewportApi) => {
+	// eslint-disable-next-line @typescript-eslint/no-explicit-any
+	const v = viewport as any;
+	// environment: filtering before the map, so that the map is filtered once
+	v.environmentMapFiltering = "gaussian";
+	v.environmentMap = ENV_MAP;
+	v.environmentMapIntensity = 1;
+	v.environmentMapAsBackground = false;
+	v.environmentMapPbrMode = "modern";
+	v.environmentMapOrientation = "threejs";
+	v.environmentMapAnalyticDfg = true;
+	v.environmentMapSquaredRoughnessBend = true;
+	// gems
+	v.gemTracing = "facets";
+	v.gemNormalMapResolution = 512;
+	v.gemExitRefraction = "physical";
+	v.gemEnvironmentMapLookup = "mirrored";
+	v.gemExitPointSearch = "reference";
+	v.physicalGemDispersion = true;
+	v.gemDispersionMode = "exit";
+	v.physicalGemFresnel = true;
+	v.gemInternalLight = "lossy";
+	v.gemLighting = "environment";
+	v.gemSceneRefraction = false;
+	v.gemEnvironmentMapIntensity = 1.2;
+	// rendering
+	v.toneMapping = "aces_filmic";
+	v.toneMappingExposure = 1;
+	v.accumulationFrames = 32;
+	v.accumulationFramesMobile = 8;
+	v.accumulationMode = "hdr";
+	v.renderScaleWhileMoving = 1;
+	v.renderScaleFilter = "sharp";
+	v.renderScaleWhileMovingMin = 0.5;
+	v.settleReflectionsOverFrames = true;
+	v.beautyRenderBlendingDuration = 0;
+	v.maximumRenderingSize = {width: 3840, height: 2160};
+	// ground and shadows
+	v.groundPlaneVisibility = false;
+	v.gridVisibility = false;
+	v.contactShadowVisibility = true;
+	v.contactShadowBlur = 3.5;
+	v.contactShadowDarkness = 1.5;
+	v.contactShadowOpacity = 0.6;
+	// post-processing: replace the model's effects
+	v.postProcessing.hdr = true;
+	v.postProcessing.antiAliasingOnAccumulation = false;
+	v.postProcessing.temporalAntiAliasing = true;
+	v.postProcessing.antiAliasingTechnique = "smaa";
+	v.postProcessing.antiAliasingTechniqueMobile = "smaa";
+	const tokens = viewport.postProcessing.getEffectTokens();
+	for (const token in tokens) viewport.postProcessing.removeEffect(token);
+	for (const effect of EFFECTS) viewport.postProcessing.addEffect(effect);
+	viewport.render();
+};
+
+// #endregion Settings
+
+// #region Materials
+
+const hex = (value: unknown, fallback = "#ffffff"): string =>
+	typeof value === "number"
+		? `#${(value & 0xffffff).toString(16).padStart(6, "0")}`
+		: typeof value === "string"
+			? value
+			: fallback;
+
+/** The size of the session's scene: webgi scales every model to a bounding sphere of radius 2. */
+const sceneRadius = (node: ITreeNode): number => {
+	const box = node.boundingBox;
+	if (!box || box.isEmpty()) return 2;
+	const d = [0, 1, 2].map((i) => box.max[i] - box.min[i]);
+	return Math.max(Math.hypot(d[0], d[1], d[2]) / 2, 1e-6);
+};
+
+/**
+ * webgi DiamondMaterial -> MaterialGemData
+ * - refractiveIndex -> refractionIndex, rayBounces -> tracingDepth
+ * - dispersion: webgi offsets the IOR by +-dispersion; our "exit" dispersion
+ *   offsets it by +-0.25 * dispersion, so ours is 4x webgi's
+ * - color/absorptionFactor -> attenuationColor/attenuationDistance (approximate:
+ *   webgi absorbs per unit of its normalized scene of radius 2)
+ */
+const convertDiamond = (def: Definition, radius: number) => {
+	const color = hex(def.color);
+	const absorption =
+		typeof def.absorptionFactor === "number" ? def.absorptionFactor : 1;
+	const tinted = color.toLowerCase() !== "#ffffff" && absorption > 0;
+	return new MaterialGemData({
+		envMap: ENV_MAP,
+		refractionIndex: def.refractiveIndex ?? 2.42,
+		dispersion: 4 * (def.dispersion ?? 0.011),
+		tracingDepth: def.rayBounces ?? 5,
+		tracingOpacity: 1,
+		impurityScale: 0,
+		colorTransferBegin: "#ffffff",
+		colorTransferEnd: "#ffffff",
+		contrast: 1,
+		...(typeof def.gammaFactor === "number" && def.gammaFactor !== 1
+			? {gamma: def.gammaFactor}
+			: {}),
+		...(tinted
+			? {
+					attenuationColor: color,
+					attenuationDistance: radius / (2 * absorption),
+				}
+			: {}),
+	});
+};
+
+/** webgi MeshStandardMaterial2 (three.js MeshPhysicalMaterial JSON) -> MaterialStandardData */
+const convertStandard = (def: Definition) => {
+	// three.js: ior = (1 + 0.4 r) / (1 - 0.4 r)
+	const r = typeof def.reflectivity === "number" ? def.reflectivity : 0.5;
+	const ior =
+		typeof def.ior === "number" ? def.ior : (1 + 0.4 * r) / (1 - 0.4 * r);
+	return new MaterialStandardData({
+		color: hex(def.color),
+		opacity: def.opacity ?? 1,
+		transparent: def.transparent ?? false,
+		roughness: def.roughness ?? 1,
+		metalness: def.metalness ?? 0,
+		emissiveness: hex(def.emissive, "#000000"),
+		sheen: def.sheen ?? 0,
+		sheenColor: hex(def.sheenColor, "#000000"),
+		sheenRoughness: def.sheenRoughness ?? 1,
+		specularIntensity: def.specularIntensity ?? 1,
+		specularColor: hex(def.specularColor),
+		clearcoat: def.clearcoat ?? 0,
+		clearcoatRoughness: def.clearcoatRoughness ?? 0,
+		transmission: def.transmission ?? 0,
+		thickness: def.thickness ?? 0,
+		ior,
+		...(def.attenuationDistance > 0
+			? {
+					attenuationColor: hex(def.attenuationColor),
+					attenuationDistance: def.attenuationDistance,
+				}
+			: {}),
+		side:
+			def.side === 2
+				? MATERIAL_SIDE.DOUBLE
+				: def.side === 1
+					? MATERIAL_SIDE.BACK
+					: MATERIAL_SIDE.FRONT,
+	});
+};
+
+/** The model's own material database (output "MaterialDatabase"), as in AppBuilderIJewel3D. */
+const dynamicDatabase = (session: ISessionApi): Definition => {
+	for (const output of Object.values(session.outputs)) {
+		if (
+			output.name !== "MaterialDatabase" &&
+			output.displayname !== "MaterialDatabase"
+		)
+			continue;
+		const data = output.node?.data.find(
+			(d) => d instanceof SessionOutputData,
+		) as SessionOutputData | undefined;
+		const content = data?.responseOutput.content;
+		if (content && content.length > 0 && content[0].data)
+			return content[0].data as Definition;
+	}
+	return {};
+};
+
+const lookup = (dynamic: Definition, name: string): Definition | undefined => {
+	const def = name in dynamic ? dynamic[name] : staticMaterialDatabase[name];
+	if (def === undefined) return undefined;
+	return typeof def === "string" ? JSON.parse(def) : def;
+};
+
+/** Replaces the materials of a node; returns the number of replaced materials. */
+const applyMaterials = (session: ISessionApi, node: ITreeNode): number => {
+	const dynamic = dynamicDatabase(session);
+	const radius = sceneRadius(node);
+	let count = 0;
+	node.traverseData((d) => {
+		if (!(d instanceof GeometryData) || !d.material) return;
+		const name = d.material.name ?? "";
+		const def = lookup(dynamic, name);
+		if (!def) return;
+		let material;
+		if (def.type === "DiamondMaterial")
+			material = convertDiamond(def, radius);
+		else if (
+			def.type === "MeshStandardMaterial2" ||
+			def.type === "MeshPhysicalMaterial"
+		)
+			material = convertStandard(def);
+		if (!material) return;
+		material.name = name;
+		d.material = material;
+		count++;
+	});
+	if (count > 0)
+		console.info(`[jewelry comparison] replaced ${count} materials`);
+	return count;
+};
+
+const hooked = new WeakSet<ISessionApi>();
+
+const hookSession = (session: ISessionApi) => {
+	if (hooked.has(session)) return;
+	hooked.add(session);
+	const previous = session.updateCallback;
+	session.updateCallback = async (newNode, oldNode) => {
+		if (previous) await previous(newNode, oldNode);
+		if (newNode) applyMaterials(session, newNode);
+	};
+	// the outputs that are already there
+	if (applyMaterials(session, session.node) > 0) {
+		session.node.updateVersion();
+		for (const viewport of Object.values(viewports)) viewport.update();
+	}
+};
+
+// #endregion Materials
+
+// #region Listeners
+
+addListener(EVENTTYPE_VIEWPORT.VIEWPORT_CREATED, (e) => {
+	const viewport = viewports[(e as IViewportEvent).viewportId];
+	if (viewport) applyJewelrySettings(viewport);
+});
+addListener(EVENTTYPE_VIEWPORT.VIEWPORT_SETTINGS_LOADED, (e) => {
+	const viewport = viewports[(e as IViewportEvent).viewportId];
+	if (viewport) applyJewelrySettings(viewport);
+});
+addListener(EVENTTYPE_SESSION.SESSION_CREATED, (e) => {
+	const session = sessions[(e as ISessionEvent).sessionId];
+	if (session) hookSession(session);
+});
+for (const viewport of Object.values(viewports)) applyJewelrySettings(viewport);
+for (const session of Object.values(sessions)) hookSession(session);
+
+// #endregion Listeners

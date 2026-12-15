@@ -41,6 +41,7 @@ import AppBuilderBase from "~/AppBuilderBase";
 import {PlausibleTracker} from "~/instruments/plausible";
 import "~/instruments/sentry";
 import {setupWebVitalsTracking} from "~/instruments/webvitals";
+import "~/jewelry/jewelryComparison"; // COMPARISON BUILD ONLY: jewelry settings and converted iJewel materials
 import {SentryErrorReportingContext} from "./instruments/sentry";
 
 const root = ReactDOM.createRoot(
