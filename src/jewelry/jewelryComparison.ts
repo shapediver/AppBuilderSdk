@@ -120,11 +120,23 @@ const EFFECTS = [
  * (fov 25, rotateSpeed 2): field of view, rotation per mouse movement, and the
  * damping ends at 0.5 pixels per frame instead of coasting about a second.
  */
+/**
+ * How far zoomTo frames the model: the box is extended by this factor (1 is
+ * the viewer default, tight at fov 25). URL parameter `zoomFactor`.
+ */
+const ZOOM_FACTOR = (() => {
+	const value = Number(
+		new URLSearchParams(location.search).get("zoomFactor"),
+	);
+	return Number.isFinite(value) && value > 0 ? value : 1.5;
+})();
+
 const applyJewelryCamera = (viewport: IViewportApi) => {
 	const camera = viewport.camera;
 	if (!camera) return false;
 	camera.rotationSpeed = 2;
 	camera.dampingStopPixels = 0.5;
+	camera.zoomToFactor = ZOOM_FACTOR;
 	if (camera.type === CAMERA_TYPE.PERSPECTIVE) {
 		const perspective = camera as IPerspectiveCameraApi;
 		if (perspective.fov !== 25) {
