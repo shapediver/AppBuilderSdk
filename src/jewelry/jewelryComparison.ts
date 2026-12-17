@@ -263,12 +263,47 @@ const hex = (value: unknown, fallback = "#ffffff"): string =>
 			? value
 			: fallback;
 
-/** The size of the session's scene: webgi scales every model to a bounding sphere of radius 2. */
-const sceneRadius = (node: ITreeNode): number => {
-	const box = node.boundingBox;
-	if (!box || box.isEmpty()) return 2;
-	const d = [0, 1, 2].map((i) => box.max[i] - box.min[i]);
-	return Math.max(Math.hypot(d[0], d[1], d[2]) / 2, 1e-6);
+const srgbToLinear = (c: number): number =>
+	c <= 0.04045 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4);
+const linearToSrgb = (c: number): number =>
+	c <= 0.0031308 ? c * 12.92 : 1.055 * Math.pow(c, 1 / 2.4) - 0.055;
+
+/**
+ * The radius of a gem's bounding sphere in world units, as three.js
+ * computeBoundingSphere computes it (box center, farthest vertex), which is
+ * the radius webgi's gem shader divides the path length by.
+ */
+const gemRadius = (d: GeometryData, worldMatrix: number[]): number => {
+	const position = d.primitive?.attributes?.POSITION;
+	const array = position?.array;
+	if (!position || !array || position.count === 0) return 1;
+	const size = position.itemSize;
+	const min = [Infinity, Infinity, Infinity];
+	const max = [-Infinity, -Infinity, -Infinity];
+	for (let i = 0; i < position.count; i++)
+		for (let k = 0; k < 3; k++) {
+			const v = array[i * size + k];
+			if (v < min[k]) min[k] = v;
+			if (v > max[k]) max[k] = v;
+		}
+	const center = [0, 1, 2].map((k) => (min[k] + max[k]) / 2);
+	let r2 = 0;
+	for (let i = 0; i < position.count; i++) {
+		let q = 0;
+		for (let k = 0; k < 3; k++) {
+			const v = array[i * size + k] - center[k];
+			q += v * v;
+		}
+		if (q > r2) r2 = q;
+	}
+	// uniform scale of the node (cube root of the 3x3 determinant)
+	const m = worldMatrix;
+	const det =
+		m[0] * (m[5] * m[10] - m[6] * m[9]) -
+		m[4] * (m[1] * m[10] - m[2] * m[9]) +
+		m[8] * (m[1] * m[6] - m[2] * m[5]);
+	const radius = Math.sqrt(r2) * Math.cbrt(Math.abs(det) || 1);
+	return radius > 0 ? radius : 1;
 };
 
 /**
@@ -276,14 +311,34 @@ const sceneRadius = (node: ITreeNode): number => {
  * - refractiveIndex -> refractionIndex, rayBounces -> tracingDepth
  * - dispersion: webgi offsets the IOR by +-dispersion; our "exit" dispersion
  *   offsets it by +-0.25 * dispersion, so ours is 4x webgi's
- * - color/absorptionFactor -> attenuationColor/attenuationDistance (approximate:
- *   webgi absorbs per unit of its normalized scene of radius 2)
+ * - color/absorptionFactor: webgi's shader absorbs per segment inside the
+ *   stone by exp(-length / gemRadius * absorptionFactor * (1 - color)), color
+ *   in linear space. Ours absorbs by exp(-ln(attenuationColor) / distance *
+ *   length). They are equal with distance = gem radius and
+ *   attenuationColor = exp(-absorptionFactor * (1 - color)) per channel.
+ * - gammaFactor: webgi raises to gammaFactor, ours to 1 / gamma
+ * - not mapped: boostFactors, reflectivity, envMapIntensity, squashFactor and
+ *   geometryFactor (webgi's sphere-based ray intersection)
  */
 const convertDiamond = (def: Definition, radius: number) => {
 	const color = hex(def.color);
 	const absorption =
 		typeof def.absorptionFactor === "number" ? def.absorptionFactor : 1;
 	const tinted = color.toLowerCase() !== "#ffffff" && absorption > 0;
+	const value = parseInt(color.slice(1), 16);
+	const attenuationColor =
+		"#" +
+		[16, 8, 0]
+			.map((shift) => {
+				const linear = srgbToLinear(((value >> shift) & 255) / 255);
+				const transmitted = Math.exp(-absorption * (1 - linear));
+				return Math.round(
+					Math.min(1, Math.max(0, linearToSrgb(transmitted))) * 255,
+				)
+					.toString(16)
+					.padStart(2, "0");
+			})
+			.join("");
 	return new MaterialGemData({
 		envMap: ENV_MAP,
 		refractionIndex: def.refractiveIndex ?? 2.42,
@@ -295,12 +350,12 @@ const convertDiamond = (def: Definition, radius: number) => {
 		colorTransferEnd: "#ffffff",
 		contrast: 1,
 		...(typeof def.gammaFactor === "number" && def.gammaFactor !== 1
-			? {gamma: def.gammaFactor}
+			? {gamma: 1 / def.gammaFactor}
 			: {}),
 		...(tinted
 			? {
-					attenuationColor: color,
-					attenuationDistance: radius / (2 * absorption),
+					attenuationColor,
+					attenuationDistance: radius,
 				}
 			: {}),
 	});
@@ -371,25 +426,29 @@ const lookup = (dynamic: Definition, name: string): Definition | undefined => {
 /** Replaces the materials of a node; returns the number of replaced materials. */
 const applyMaterials = (session: ISessionApi, node: ITreeNode): number => {
 	const dynamic = dynamicDatabase(session);
-	const radius = sceneRadius(node);
 	let count = 0;
-	node.traverseData((d) => {
-		if (!(d instanceof GeometryData) || !d.material) return;
-		const name = d.material.name ?? "";
-		const def = lookup(dynamic, name);
-		if (!def) return;
-		let material;
-		if (def.type === "DiamondMaterial")
-			material = convertDiamond(def, radius);
-		else if (
-			def.type === "MeshStandardMaterial2" ||
-			def.type === "MeshPhysicalMaterial"
-		)
-			material = convertStandard(def);
-		if (!material) return;
-		material.name = name;
-		d.material = material;
-		count++;
+	node.traverse((n) => {
+		for (const d of n.data) {
+			if (!(d instanceof GeometryData) || !d.material) continue;
+			const name = d.material.name ?? "";
+			const def = lookup(dynamic, name);
+			if (!def) continue;
+			let material;
+			if (def.type === "DiamondMaterial")
+				material = convertDiamond(
+					def,
+					gemRadius(d, Array.from(n.worldMatrix)),
+				);
+			else if (
+				def.type === "MeshStandardMaterial2" ||
+				def.type === "MeshPhysicalMaterial"
+			)
+				material = convertStandard(def);
+			if (!material) continue;
+			material.name = name;
+			d.material = material;
+			count++;
+		}
 	});
 	if (count > 0)
 		console.info(`[jewelry comparison] replaced ${count} materials`);
