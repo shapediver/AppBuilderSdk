@@ -67,6 +67,9 @@ export async function openToolsApiScenario(
 
 	const frame = await openCrossWindowParent(page, config, {
 		searchParams: {api: "tools"},
+		// SS-10922: a deployed App Builder without a login ignores
+		// `agentOverride`, so serve it under localhost to keep the E2E agent.
+		serveFromLocalhost: true,
 		beforeGoto: async (page) => {
 			await page.route(`**/${settingsFile}`, async (route) => {
 				const response = await route.fetch();

@@ -68,6 +68,37 @@ export async function installCrossWindowDocumentHeaders(
 }
 
 /**
+ * Origin under which {@link openCrossWindowParent} can serve a deployed App
+ * Builder. App Builder treats `localhost` as a development host (SS-10922:
+ * settings agents are honored there without a login). Nothing listens on it:
+ * a route sends every request to the deployed origin.
+ */
+export const LOCALHOST_APP_ORIGIN = "https://localhost";
+
+/**
+ * Serve the App Builder of `appUrl` under {@link LOCALHOST_APP_ORIGIN}, unless
+ * it already runs on localhost. Returns the URL to load. Register this after
+ * all other routes: handlers registered later run first, and the earlier ones
+ * (document headers, settings overrides) then fetch the deployed URL.
+ */
+async function serveAppFromLocalhost(page: Page, appUrl: URL): Promise<URL> {
+	if (appUrl.hostname === "localhost" || appUrl.hostname === "127.0.0.1")
+		return appUrl;
+
+	const deployedOrigin = appUrl.origin;
+	await page.route(`${LOCALHOST_APP_ORIGIN}/**`, async (route) => {
+		const url = new URL(route.request().url());
+		await route.fallback({url: deployedOrigin + url.pathname + url.search});
+	});
+
+	const localUrl = new URL(appUrl.toString());
+	const localOrigin = new URL(LOCALHOST_APP_ORIGIN);
+	localUrl.protocol = localOrigin.protocol;
+	localUrl.host = localOrigin.host;
+	return localUrl;
+}
+
+/**
  * Open the localhost CrossWindow parent with App Builder in iframe `name="app"`.
  * Waits until the parent finished iframe load (and e-commerce handshake when
  * `api` is not `tools`). Does not wait for the canvas.
@@ -79,18 +110,22 @@ export async function openCrossWindowParent(
 		searchParams?: Record<string, string>;
 		/** Runs after the document-header route so more specific routes win. */
 		beforeGoto?: (page: Page) => Promise<void>;
+		/** Serve a deployed App Builder under {@link LOCALHOST_APP_ORIGIN}. */
+		serveFromLocalhost?: boolean;
 	} = {},
 ): Promise<Frame> {
-	const appUrl = new URL(scenarioTestUrl(config));
+	await installCrossWindowDocumentHeaders(page);
+	await options.beforeGoto?.(page);
+
+	let appUrl = new URL(scenarioTestUrl(config));
+	if (options.serveFromLocalhost)
+		appUrl = await serveAppFromLocalhost(page, appUrl);
 
 	const parentUrl = new URL(CROSS_WINDOW_PARENT_ORIGIN + "/");
 	parentUrl.searchParams.set("app", appUrl.toString());
 	for (const [name, value] of Object.entries(options.searchParams ?? {})) {
 		parentUrl.searchParams.set(name, value);
 	}
-
-	await installCrossWindowDocumentHeaders(page);
-	await options.beforeGoto?.(page);
 
 	await page.goto(parentUrl.toString(), {waitUntil: "domcontentloaded"});
 	await page.waitForFunction(
