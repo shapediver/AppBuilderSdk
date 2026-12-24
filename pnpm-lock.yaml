@@ -49,8 +49,8 @@ importers:
         specifier: 4.4.0
         version: 4.4.0
       '@shapediver/sdk.platform-api-sdk-v1':
-        specifier: 3.0.3
-        version: 3.0.3
+        specifier: 3.5.0
+        version: 3.5.0
       '@shapediver/sdk.stargate-sdk-v1':
         specifier: 1.7.0
         version: 1.7.0
@@ -1419,8 +1419,8 @@ packages:
     resolution: {integrity: sha512-PgvJ5o8QZJitEsjr64NrxmCmup5jdT27Vj4RxrQAzng3GpmntU9VKnnpECnV5tc6XOWPw83fUAU1eE954HhAgQ==}
     engines: {node: '>=20.19.0 <22.0.0 || >=22.12.0 <23.0.0 || >=23.2.0'}
 
-  '@shapediver/api.platform-api-dto-v1@3.0.3':
-    resolution: {integrity: sha512-28rC8osjF4+HAhq+ozis5ZuRh+GommedTlX6xxSiTuQU97hEwDcGLkrk3p9X1pq9W22Gff7S7PBpyFoniBhp6Q==, tarball: https://npm.pkg.github.com/download/@shapediver/api.platform-api-dto-v1/3.0.3/6368f776f3ed83eacf5abab9f95cbabcd2617790}
+  '@shapediver/api.platform-api-dto-v1@3.5.0':
+    resolution: {integrity: sha512-KuCWaNlDCSoj+bmguZ52GKzIIwROHMSE2mpoui4USU6kyvcb6WL99c6X+mu1YYDY/drDE+wEIWXbF7wuSVwAAQ==, tarball: https://npm.pkg.github.com/download/@shapediver/api.platform-api-dto-v1/3.5.0/3fd777f2e5d9580be316886a55185496d65f389b}
 
   '@shapediver/sdk.geometry-api-sdk-v2@4.2.2':
     resolution: {integrity: sha512-Eqz3xuVFgeTiGncI5ZzjxLs39scaffndzEGv6dyT/4nULBlVR1pdU/d7SRAcawhl/5UcTFlJExVlorwv/d/Lug==, tarball: https://npm.pkg.github.com/download/@shapediver/sdk.geometry-api-sdk-v2/4.2.2/66d485d9335fd510273a1d693b648a28288f934a}
@@ -1428,8 +1428,8 @@ packages:
   '@shapediver/sdk.geometry-api-sdk-v2@4.4.0':
     resolution: {integrity: sha512-zWJFfvTPQkTa3y1A31gdR/Os0eNZL06RNHguUliUNyaroBHF/woi70myP23ThiAx642EQ1elLCrlXVbfC/86GQ==, tarball: https://npm.pkg.github.com/download/@shapediver/sdk.geometry-api-sdk-v2/4.4.0/e07cec661814e10e53eb3a92b02458bae69f7ce2}
 
-  '@shapediver/sdk.platform-api-sdk-v1@3.0.3':
-    resolution: {integrity: sha512-sGqJHPie2wlD1+5Fdx24WNBfxvwcCnBZXE9aWO1mZI185ofG+FWaIV8W13whVB85kb/kL+vjMDJlKH16cM+cbQ==, tarball: https://npm.pkg.github.com/download/@shapediver/sdk.platform-api-sdk-v1/3.0.3/91cf31aae061ebc82cd03e88a196a08b6b9c72b9}
+  '@shapediver/sdk.platform-api-sdk-v1@3.5.0':
+    resolution: {integrity: sha512-d0IWAjmrmF+Ad/XHSSEpGAR4BglsD+YdVpQTLEQ1otD6qsMKb2CYbLKOiK/qH1iOEx5MuWI+lchIsWAbL5Do6A==, tarball: https://npm.pkg.github.com/download/@shapediver/sdk.platform-api-sdk-v1/3.5.0/6f18c2589b1899f09c9d825d3c6fa95d074174fc}
     engines: {node: '>=18'}
 
   '@shapediver/sdk.sdtf-core@1.7.4':
@@ -6230,7 +6230,7 @@ snapshots:
       - rollup
       - webpack
 
-  '@shapediver/api.platform-api-dto-v1@3.0.3':
+  '@shapediver/api.platform-api-dto-v1@3.5.0':
     dependencies:
       '@types/q': 1.5.8
       chargebee-typescript: 2.53.0
@@ -6239,9 +6239,9 @@ snapshots:
 
   '@shapediver/sdk.geometry-api-sdk-v2@4.4.0': {}
 
-  '@shapediver/sdk.platform-api-sdk-v1@3.0.3':
+  '@shapediver/sdk.platform-api-sdk-v1@3.5.0':
     dependencies:
-      '@shapediver/api.platform-api-dto-v1': 3.0.3
+      '@shapediver/api.platform-api-dto-v1': 3.5.0
       '@shapediver/sdk.geometry-api-sdk-v2': 4.2.2
       jwt-decode: 3.1.2
 
